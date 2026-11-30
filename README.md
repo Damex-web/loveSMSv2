@@ -6,7 +6,7 @@ Love SMS is a creative messaging platform that allows users to create beautiful,
 
 Whether it's a birthday, anniversary, apology, friendship message, celebration, or romantic expression, Love SMS makes sharing meaningful moments easier and more special.
 
-🌐 **Live Website:** https://loveSMS.netlify.app/
+🌐 **Live Website:** https://love-SMS.netlify.app/
 
 ---
 
@@ -26,7 +26,7 @@ Whether it's a birthday, anniversary, apology, friendship message, celebration, 
 
 ## 🔎 Brand Identity & SEO
 
-- **Website:** Love SMS — https://lovesms.netlify.app/
+- **Website:** Love SMS — https://love-SMS.netlify.app/
 - **Developer:** DCY (OKUNLOLA Damilola)
 - **About:** Create, personalize, save, and share digital messages for meaningful moments and special occasions.
 - **Main keywords:** personalized digital messages, online love letters, birthday messages, anniversary messages, apology messages, friendship messages, digital greeting cards, message templates, and shareable messages.
@@ -196,7 +196,7 @@ Secret keys and service account credentials should always remain outside the pub
 
 Experience Love SMS here:
 
-**https://loveSMS.netlify.app/**
+**https://love-SMS.netlify.app/**
 
 Create something special. Personalize your message. Share love.
 

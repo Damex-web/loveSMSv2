@@ -49,3 +49,19 @@ test("each template category has three templates", function () {
     assert.equal(categoryTemplates.length, 3);
   });
 });
+
+test("templates from the same category are not adjacent", function () {
+  const source = fs.readFileSync(
+    path.join(__dirname, "..", "js", "template-data.js"),
+    "utf8",
+  );
+  const context = { window: {} };
+
+  vm.runInNewContext(source, context);
+
+  const templates = context.window.loveTemplates;
+
+  for (let index = 1; index < templates.length; index += 1) {
+    assert.notEqual(templates[index].category, templates[index - 1].category);
+  }
+});

@@ -231,4 +231,40 @@ var loveTemplates = [
   },
 ];
 
+var templateDisplayOrder = [
+  "love-romantic-letter",
+  "birthday-wishes",
+  "apology-heartfelt",
+  "friendship-bond",
+  "anniversary-together",
+  "celebration-achievement",
+  "love-whisper",
+  "birthday-surprise",
+  "apology-forgive",
+  "friendship-memories",
+  "anniversary-journey",
+  "celebration-new-beginning",
+  "love-golden-heart",
+  "birthday-midnight",
+  "apology-peace",
+  "friendship-thank-you",
+  "anniversary-eternal",
+  "celebration-proud",
+];
+
+loveTemplates.sort(function (firstTemplate, secondTemplate) {
+  var firstIndex = templateDisplayOrder.indexOf(firstTemplate.id);
+  var secondIndex = templateDisplayOrder.indexOf(secondTemplate.id);
+
+  if (firstIndex === -1) {
+    firstIndex = templateDisplayOrder.length;
+  }
+
+  if (secondIndex === -1) {
+    secondIndex = templateDisplayOrder.length;
+  }
+
+  return firstIndex - secondIndex;
+});
+
 window.loveTemplates = loveTemplates;
