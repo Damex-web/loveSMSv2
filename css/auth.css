@@ -463,8 +463,7 @@
   margin-top: 25px;
 }
 
-.empty-icon {
-  font-size: 3rem;
+.dashboard-empty .empty-state-icon {
   margin-bottom: 15px;
 }
 

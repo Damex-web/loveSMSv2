@@ -7,6 +7,19 @@ import {
   rememberDeviceAccount,
 } from "./device-account.js";
 
+const siteHeader = document.querySelector(
+  ".navbar, .auth-header, .editor-header, .dashboard-header",
+);
+
+if (siteHeader) {
+  function updateHeaderSize() {
+    siteHeader.classList.toggle("is-compact", window.scrollY > 24);
+  }
+
+  updateHeaderSize();
+  window.addEventListener("scroll", updateHeaderSize, { passive: true });
+}
+
 const menuToggle = document.getElementById("menuToggle");
 const navMenu = document.getElementById("navMenu");
 

@@ -54,16 +54,52 @@
   color: #245b8f;
 }
 
-.app-notification {
+.app-notifications {
   position: fixed;
   right: 24px;
   bottom: 24px;
-  z-index: 1000;
-  max-width: min(420px, calc(100vw - 32px));
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(420px, calc(100vw - 48px));
+  pointer-events: none;
+}
+
+.app-notification {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  pointer-events: auto;
   padding: 14px 18px;
   border-radius: 10px;
+  border: 1px solid rgba(36, 21, 45, 0.08);
   box-shadow: var(--shadow);
   font-size: 0.95rem;
+}
+
+.app-notification-message {
+  flex: 1;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.app-notification-dismiss {
+  flex: 0 0 auto;
+  border: 0;
+  padding: 0 2px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.app-notification-dismiss:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 3px;
 }
 
 .app-notification.error {
@@ -86,8 +122,9 @@
     display: inline-flex;
   }
 
-  .app-notification {
+  .app-notifications {
     right: 16px;
     bottom: 16px;
+    width: calc(100vw - 32px);
   }
 }

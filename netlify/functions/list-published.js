@@ -2,8 +2,6 @@ const { initializeApp, cert, getApps } = require("firebase-admin/app");
 const { getAuth } = require("firebase-admin/auth");
 const { getFirestore } = require("firebase-admin/firestore");
 
-const PAGE_SIZE = 12;
-
 function getFirebaseApp() {
   if (getApps().length === 0) {
     var encodedKey = process.env.FIREBASE_SERVICE_ACCOUNT_BASE64;
@@ -62,45 +60,12 @@ exports.handler = async function (event) {
     }
 
     var decodedToken = await getAuth().verifyIdToken(authorization.substring(7));
-    var publishedQuery = getFirestore()
+    var snapshot = await getFirestore()
       .collection("published")
       .where("ownerUid", "==", decodedToken.uid)
-      .orderBy("publishedAt", "desc")
-      .limit(PAGE_SIZE + 1);
-    var cursorId =
-      event.queryStringParameters && event.queryStringParameters.cursor;
+      .get();
 
-    if (cursorId) {
-      if (!/^[A-Za-z0-9_-]{1,150}$/.test(cursorId)) {
-        return sendResponse(400, {
-          success: false,
-          message: "Invalid page cursor.",
-        });
-      }
-
-      var cursorSnapshot = await getFirestore()
-        .collection("published")
-        .doc(cursorId)
-        .get();
-
-      if (
-        !cursorSnapshot.exists ||
-        cursorSnapshot.data().ownerUid !== decodedToken.uid
-      ) {
-        return sendResponse(400, {
-          success: false,
-          message: "Invalid page cursor.",
-        });
-      }
-
-      publishedQuery = publishedQuery.startAfter(cursorSnapshot);
-    }
-
-    var snapshot = await publishedQuery.get();
-    var hasMore = snapshot.docs.length > PAGE_SIZE;
-    var pageDocuments = snapshot.docs.slice(0, PAGE_SIZE);
-
-    var publications = pageDocuments.map(function (documentSnapshot) {
+    var publications = snapshot.docs.map(function (documentSnapshot) {
       var publication = documentSnapshot.data();
 
       return {
@@ -117,13 +82,16 @@ exports.handler = async function (event) {
       };
     });
 
+    publications.sort(function (firstPublication, secondPublication) {
+      return (
+        (secondPublication.publishedAt || secondPublication.createdAt || 0) -
+        (firstPublication.publishedAt || firstPublication.createdAt || 0)
+      );
+    });
+
     return sendResponse(200, {
       success: true,
       publications: publications,
-      nextCursor:
-        hasMore && pageDocuments.length > 0
-          ? pageDocuments[pageDocuments.length - 1].id
-          : null,
     });
   } catch (error) {
     console.error("List published messages error:", error);

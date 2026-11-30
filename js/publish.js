@@ -1,6 +1,10 @@
 
 import { auth, db } from "./firebase.js";
-import { showTimedMessage } from "./messages.js";
+import {
+  clearTimedMessage,
+  showTimedMessage,
+  showTimedNotification,
+} from "./messages.js";
 
 import {
   addDoc,
@@ -38,7 +42,11 @@ var editId = urlParams.get("edit");
 
 // Display messages
 function showPublishMessage(message, type, onExpire) {
-  showTimedMessage(publishMessage, message, type, undefined, onExpire);
+  showTimedNotification(message, type, onExpire, "publish");
+}
+
+function showPublishValidation(message, type) {
+  showTimedMessage(publishMessage, message, type);
 }
 
 function resetPublishButton() {
@@ -117,7 +125,7 @@ publishButton.addEventListener("click", async function () {
   var user = auth.currentUser;
 
   if (!user) {
-    showPublishMessage(
+    showPublishValidation(
       "Please log in before publishing your message.",
       "error",
     );
@@ -131,7 +139,7 @@ publishButton.addEventListener("click", async function () {
     (typeof window.isLoveSmsDraftSaved !== "function" ||
       !window.isLoveSmsDraftSaved())
   ) {
-    showPublishMessage(
+    showPublishValidation(
       "Please save your latest changes before publishing.",
       "error",
     );
@@ -141,7 +149,7 @@ publishButton.addEventListener("click", async function () {
   var message = messageInput.value.trim();
 
   if (!message) {
-    showPublishMessage("Please write your message first.", "error");
+    showPublishValidation("Please write your message first.", "error");
     return;
   }
 
@@ -150,13 +158,14 @@ publishButton.addEventListener("click", async function () {
     (imageUpload && imageUpload.files.length > 0) ||
     (audioUpload && audioUpload.files.length > 0)
   ) {
-    showPublishMessage(
+    showPublishValidation(
       "Please save your draft first so your photo and audio are uploaded before publishing.",
       "error",
     );
     return;
   }
 
+  clearTimedMessage(publishMessage);
   showPublishMessage("Preparing your message...", "info");
 
   publishButton.disabled = true;
@@ -346,7 +355,7 @@ copyShareLinkButton.addEventListener("click", async function () {
   } catch (error) {
     shareLinkInput.select();
 
-    showPublishMessage("Please select and copy the link manually.", "error");
+    showTimedNotification("Please select and copy the link manually.", "error");
   }
 });
 

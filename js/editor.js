@@ -2,6 +2,7 @@ import { supabase } from "./supabase.js";
 import { auth, db } from "./firebase.js";
 import {
   clearTimedMessage,
+  showInlineMessage,
   showTimedMessage,
   showTimedNotification,
 } from "./messages.js";
@@ -76,6 +77,17 @@ var previewAudio = document.getElementById("previewAudio");
 var audioPreviewContainer = document.getElementById("audioPreviewContainer");
 var audioError = document.getElementById("audioError");
 var removeAudioButton = document.getElementById("removeAudio");
+var editorLoadError = document.getElementById("editorLoadError");
+
+function showEditorLoadError(message) {
+  editorLoadError.hidden = false;
+  showInlineMessage(
+    editorLoadError,
+    message,
+    "error",
+    "auth-message editor-load-error",
+  );
+}
 
 function showMediaMessage(element, message, type) {
   showTimedMessage(element, message, type, "auth-message image-error");
@@ -328,7 +340,8 @@ removeImageButton.addEventListener("click", async function () {
   // If an uploaded image exists, delete it from Supabase
   if (savedImagePath) {
     removeImageButton.disabled = true;
-    showMediaMessage(imageError, "Removing image...", "info");
+    clearMediaMessage(imageError);
+    showTimedNotification("Removing image...", "info", undefined, "image-removal");
 
     try {
       await deleteMediaFromServer(savedImagePath);
@@ -338,15 +351,21 @@ removeImageButton.addEventListener("click", async function () {
       clearSelectedImage();
       removeSavedImage = false;
 
-      showMediaMessage(imageError, "Image removed successfully.", "success");
+      showTimedNotification(
+        "Image removed successfully.",
+        "success",
+        undefined,
+        "image-removal",
+      );
 
     } catch (error) {
       console.error("Image deletion error:", error);
 
-      showMediaMessage(
-        imageError,
+      showTimedNotification(
         "Unable to remove image. Please try again.",
         "error",
+        undefined,
+        "image-removal",
       );
 
     } finally {
@@ -473,7 +492,13 @@ removeAudioButton.addEventListener("click", async function () {
   // If uploaded audio exists, delete it from Supabase
   if (savedAudioPath) {
     removeAudioButton.disabled = true;
-    showMediaMessage(audioError, "Removing audio...", "info");
+    clearMediaMessage(audioError);
+    showTimedNotification(
+      "Removing audio...",
+      "info",
+      undefined,
+      "audio-removal",
+    );
 
     try {
       await deleteMediaFromServer(savedAudioPath);
@@ -483,15 +508,21 @@ removeAudioButton.addEventListener("click", async function () {
       clearSelectedAudio();
       removeSavedAudio = false;
 
-      showMediaMessage(audioError, "Audio removed successfully.", "success");
+      showTimedNotification(
+        "Audio removed successfully.",
+        "success",
+        undefined,
+        "audio-removal",
+      );
 
     } catch (error) {
       console.error("Audio deletion error:", error);
 
-      showMediaMessage(
-        audioError,
+      showTimedNotification(
         "Unable to remove audio. Please try again.",
         "error",
+        undefined,
+        "audio-removal",
       );
 
     } finally {
@@ -566,7 +597,7 @@ onAuthStateChanged(auth, function (user) {
   getDoc(doc(db, "creations", editId))
     .then(function (documentSnapshot) {
       if (!documentSnapshot.exists()) {
-        showTimedNotification("This creation could not be found.", "error");
+        showEditorLoadError("This creation could not be found.");
 
         window.setTimeout(function () {
           window.location.replace("dashboard.html");
@@ -579,10 +610,7 @@ onAuthStateChanged(auth, function (user) {
 
       // Verify ownership
       if (creationData.ownerUid !== user.uid) {
-        showTimedNotification(
-          "You are not allowed to edit this creation.",
-          "error",
-        );
+        showEditorLoadError("You are not allowed to edit this creation.");
 
         window.setTimeout(function () {
           window.location.replace("dashboard.html");
@@ -598,10 +626,7 @@ onAuthStateChanged(auth, function (user) {
     .catch(function (error) {
       console.error("Load saved creation error:", error);
 
-      showTimedNotification(
-        "Unable to open this creation. Please try again.",
-        "error",
-      );
+      showEditorLoadError("Unable to open this creation. Please try again.");
 
       window.setTimeout(function () {
         window.location.replace("dashboard.html");
@@ -841,7 +866,6 @@ async function deleteMediaFromServer(filePath) {
 
 // Get save elements
 var saveDraftButton = document.getElementById("saveDraft");
-var saveMessage = document.getElementById("saveMessage");
 
 // Get the currently selected theme
 function getSelectedTheme() {
@@ -913,7 +937,7 @@ window.addEventListener("beforeunload", function (event) {
 
 // Display save messages
 function showSaveMessage(message, type, onExpire) {
-  showTimedMessage(saveMessage, message, type, undefined, onExpire);
+  showTimedNotification(message, type, onExpire, "draft-save");
 }
 
 function resetSaveDraftButton() {

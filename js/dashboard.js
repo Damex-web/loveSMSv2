@@ -2,7 +2,7 @@ import { auth, db } from "./firebase.js";
 import { supabase } from "./supabase.js";
 import {
   clearTimedMessage,
-  showTimedMessage,
+  showInlineMessage,
   showTimedNotification,
 } from "./messages.js";
 
@@ -18,12 +18,7 @@ import {
   getDocs,
   getDoc,
   doc,
-  orderBy,
-  limit,
-  startAfter,
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-
-var PAGE_SIZE = 12;
 
 // Dashboard elements
 var userName = document.getElementById("userName");
@@ -36,18 +31,13 @@ var creationsList = document.getElementById("creationsList");
 var creationsLoading = document.getElementById("creationsLoading");
 var dashboardEmpty = document.getElementById("dashboardEmpty");
 var creationsError = document.getElementById("creationsError");
-var loadMoreCreationsButton = document.getElementById("loadMoreCreations");
 var publishedList = document.getElementById("publishedList");
 var publishedLoading = document.getElementById("publishedLoading");
 var publishedEmpty = document.getElementById("publishedEmpty");
 var publishedError = document.getElementById("publishedError");
-var loadMorePublishedButton = document.getElementById("loadMorePublished");
 var lastPublishedMessageLink = document.getElementById(
   "lastPublishedMessageLink",
 );
-var creationsCursor = null;
-var publishedCursor = null;
-var creationsHasMore = false;
 var isLoadingCreations = false;
 var isLoadingPublished = false;
 
@@ -80,11 +70,11 @@ function formatDate(timestamp) {
 
 // Display error messages
 function showCreationsError(message) {
-  showTimedMessage(creationsError, message, "error");
+  showInlineMessage(creationsError, message, "error");
 }
 
 function showPublishedError(message) {
-  showTimedMessage(publishedError, message, "error");
+  showInlineMessage(publishedError, message, "error");
 }
 
 function getTimestampDate(timestamp) {
@@ -343,14 +333,14 @@ function createPublishedCard(published, user) {
         throw new Error(result.message || "Unable to delete published message.");
       }
 
-      removePublishedCard(card, user);
+      removePublishedCard(card);
       showTimedNotification("Published message deleted successfully.", "success");
     } catch (error) {
       if (outcomeUnknown) {
         try {
           var publishedSnapshot = await getDoc(doc(db, "published", shareId));
           if (!publishedSnapshot.exists()) {
-            removePublishedCard(card, user);
+            removePublishedCard(card);
             showTimedNotification(
               "Published message deleted successfully.",
               "success",
@@ -385,47 +375,29 @@ function createPublishedImagePlaceholder() {
   return placeholder;
 }
 
-function removePublishedCard(card, user) {
+function removePublishedCard(card) {
   card.remove();
   if (publishedList.children.length === 0) {
-    if (publishedCursor) {
-      loadPublishedCreations(user, false);
-    } else {
-      publishedEmpty.hidden = false;
-    }
+    publishedEmpty.hidden = false;
+    lastPublishedMessageLink.hidden = true;
   }
 }
 
-function loadPublishedCreations(user, loadMore) {
+function loadPublishedCreations(user) {
   if (isLoadingPublished) {
     return;
   }
 
-  var cursor = loadMore ? publishedCursor : null;
-
-  if (!loadMore) {
-    publishedCursor = null;
-    publishedLoading.hidden = false;
-    publishedEmpty.hidden = true;
-    lastPublishedMessageLink.hidden = true;
-    loadMorePublishedButton.hidden = true;
-    publishedList.innerHTML = "";
-    clearTimedMessage(publishedError);
-  } else {
-    loadMorePublishedButton.disabled = true;
-    loadMorePublishedButton.textContent = "Loading...";
-  }
-
+  publishedLoading.hidden = false;
+  publishedEmpty.hidden = true;
+  lastPublishedMessageLink.hidden = true;
+  publishedList.innerHTML = "";
+  clearTimedMessage(publishedError);
   isLoadingPublished = true;
-  var url = "/.netlify/functions/list-published";
-
-  if (cursor) {
-    url += "?cursor=" + encodeURIComponent(cursor);
-  }
 
   user.getIdToken()
     .then(function (idToken) {
-      return fetch(url, {
+      return fetch("/.netlify/functions/list-published", {
         headers: {
           Authorization: "Bearer " + idToken,
         },
@@ -452,22 +424,15 @@ function loadPublishedCreations(user, loadMore) {
     })
     .then(function (result) {
       publishedLoading.hidden = true;
-      publishedCursor = result.nextCursor || null;
-      loadMorePublishedButton.hidden = !publishedCursor;
 
       if (result.publications.length === 0) {
-        if (publishedList.children.length === 0) {
-          publishedEmpty.hidden = false;
-        }
-
+        publishedEmpty.hidden = false;
         return;
       }
 
-      if (!loadMore) {
-        lastPublishedMessageLink.href =
-          "view.html?id=" + encodeURIComponent(result.publications[0].id);
-        lastPublishedMessageLink.hidden = false;
-      }
+      lastPublishedMessageLink.href =
+        "view.html?id=" + encodeURIComponent(result.publications[0].id);
+      lastPublishedMessageLink.hidden = false;
 
       result.publications.forEach(function (publication) {
         publishedList.appendChild(createPublishedCard(publication, user));
@@ -482,67 +447,46 @@ function loadPublishedCreations(user, loadMore) {
     })
     .finally(function () {
       isLoadingPublished = false;
-      loadMorePublishedButton.disabled = false;
-      loadMorePublishedButton.textContent = "Load more published messages";
     });
 }
 
 // Load user's saved creations
-function loadCreations(user, loadMore) {
+function loadCreations(user) {
   if (isLoadingCreations) {
     return;
   }
 
-  if (!loadMore) {
-    creationsCursor = null;
-    creationsHasMore = false;
-    creationsLoading.hidden = false;
-    creationsList.innerHTML = "";
-    dashboardEmpty.hidden = true;
-    loadMoreCreationsButton.hidden = true;
-    clearTimedMessage(creationsError);
-  } else {
-    loadMoreCreationsButton.disabled = true;
-    loadMoreCreationsButton.textContent = "Loading...";
-  }
-
+  creationsLoading.hidden = false;
+  creationsList.innerHTML = "";
+  dashboardEmpty.hidden = true;
+  clearTimedMessage(creationsError);
   isLoadingCreations = true;
-  var queryConstraints = [
-    where("ownerUid", "==", user.uid),
-    orderBy("updatedAt", "desc"),
-    limit(PAGE_SIZE + 1),
-  ];
-
-  if (creationsCursor) {
-    queryConstraints.push(startAfter(creationsCursor));
-  }
-
   var creationsQuery = query(
     collection(db, "creations"),
-    ...queryConstraints,
+    where("ownerUid", "==", user.uid),
   );
 
   getDocs(creationsQuery)
     .then(function (snapshot) {
       creationsLoading.hidden = true;
-      var pageDocuments = snapshot.docs.slice(0, PAGE_SIZE);
-      creationsHasMore = snapshot.docs.length > PAGE_SIZE;
 
-      if (pageDocuments.length > 0) {
-        creationsCursor = pageDocuments[pageDocuments.length - 1];
-      }
-
-      loadMoreCreationsButton.hidden = !creationsHasMore;
-
-      if (pageDocuments.length === 0) {
-        if (creationsList.children.length === 0) {
-          dashboardEmpty.hidden = false;
-        }
-
+      if (snapshot.empty) {
+        dashboardEmpty.hidden = false;
         return;
       }
 
-      pageDocuments.forEach(function (documentSnapshot) {
+      var creationDocuments = snapshot.docs.slice().sort(function (
+        firstDocument,
+        secondDocument,
+      ) {
+        var firstDate = getTimestampDate(firstDocument.data().updatedAt);
+        var secondDate = getTimestampDate(secondDocument.data().updatedAt);
+
+        return (secondDate ? secondDate.getTime() : 0) -
+          (firstDate ? firstDate.getTime() : 0);
+      });
+
+      creationDocuments.forEach(function (documentSnapshot) {
         var creation = documentSnapshot.data();
         var creationId = documentSnapshot.id;
 
@@ -642,11 +586,7 @@ function loadCreations(user, loadMore) {
             card.remove();
 
             if (creationsList.children.length === 0) {
-              if (creationsHasMore) {
-                loadCreations(user, false);
-              } else {
-                dashboardEmpty.hidden = false;
-              }
+              dashboardEmpty.hidden = false;
             }
 
             showTimedNotification("Creation deleted successfully.", "success");
@@ -661,11 +601,7 @@ function loadCreations(user, loadMore) {
                   card.remove();
 
                   if (creationsList.children.length === 0) {
-                    if (creationsHasMore) {
-                      loadCreations(user, false);
-                    } else {
-                      dashboardEmpty.hidden = false;
-                    }
+                    dashboardEmpty.hidden = false;
                   }
 
                   showTimedNotification(
@@ -717,22 +653,8 @@ function loadCreations(user, loadMore) {
     })
     .finally(function () {
       isLoadingCreations = false;
-      loadMoreCreationsButton.disabled = false;
-      loadMoreCreationsButton.textContent = "Load more drafts";
     });
 }
-
-loadMoreCreationsButton.addEventListener("click", function () {
-  if (auth.currentUser) {
-    loadCreations(auth.currentUser, true);
-  }
-});
-
-loadMorePublishedButton.addEventListener("click", function () {
-  if (auth.currentUser) {
-    loadPublishedCreations(auth.currentUser, true);
-  }
-});
 
 // Check login session
 onAuthStateChanged(auth, function (user) {

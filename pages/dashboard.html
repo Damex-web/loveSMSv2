@@ -77,14 +77,17 @@
 
             <!-- Saved creations appear here -->
             <div id="creationsList" class="creations-list"></div>
-            <button type="button" id="loadMoreCreations" class="btn btn-secondary" hidden>
-                Load more drafts
-            </button>
 
             <!-- Empty state -->
             <div id="dashboardEmpty" class="dashboard-empty" hidden>
 
-                <div class="empty-icon">💌</div>
+                <div class="empty-state-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false">
+                        <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                        <path d="m3 7 9 6 9-6"></path>
+                        <path d="M12 16s-2.5-1.5-2.5-3.1a1.4 1.4 0 0 1 2.5-.8 1.4 1.4 0 0 1 2.5.8C14.5 14.5 12 16 12 16Z"></path>
+                    </svg>
+                </div>
 
                 <h3>Your creations will live here</h3>
 
@@ -115,12 +118,14 @@
             <p id="publishedLoading">Loading your published messages...</p>
 
             <div id="publishedList" class="published-list"></div>
-            <button type="button" id="loadMorePublished" class="btn btn-secondary" hidden>
-                Load more published messages
-            </button>
 
             <div id="publishedEmpty" class="dashboard-empty" hidden>
-                <div class="empty-icon" aria-hidden="true">🔗</div>
+                <div class="empty-state-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false">
+                        <path d="M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.72"></path>
+                        <path d="M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.72-1.72"></path>
+                    </svg>
+                </div>
                 <h3>No published messages yet</h3>
                 <p>Messages you publish will appear here so you can view and share them.</p>
                 <a href="templates.html" class="btn btn-primary">Explore Templates</a>

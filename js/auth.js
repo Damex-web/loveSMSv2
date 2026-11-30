@@ -2,7 +2,11 @@
 
 import { auth, db } from "./firebase.js";
 import { rememberDeviceAccount } from "./device-account.js";
-import { showTimedMessage } from "./messages.js";
+import {
+  clearTimedMessage,
+  showTimedMessage,
+  showTimedNotification,
+} from "./messages.js";
 
 import {
   createUserWithEmailAndPassword,
@@ -42,6 +46,10 @@ document
 // Display messages
 function showMessage(message, type) {
   showTimedMessage(authMessage, message, type);
+}
+
+function showAuthNotification(message, type) {
+  showTimedNotification(message, type);
 }
 
 // Firebase error messages
@@ -99,6 +107,7 @@ if (signupForm) {
       return;
     }
 
+    clearTimedMessage(authMessage);
     signupButton.disabled = true;
     signupButton.textContent = "Creating account...";
     var accountCreated = false;
@@ -117,7 +126,10 @@ if (signupForm) {
       })
 
       .then(function () {
-        showMessage("Account created successfully! Redirecting...", "success");
+        showAuthNotification(
+          "Account created successfully! Redirecting...",
+          "success",
+        );
 
         setTimeout(function () {
           window.location.href = "dashboard.html";
@@ -127,7 +139,7 @@ if (signupForm) {
       .catch(function (error) {
         console.error("Signup error:", error);
 
-        showMessage(
+        showAuthNotification(
           accountCreated
             ? "Your account was created, but profile setup did not finish. Log in to retry."
             : getErrorMessage(error.code),
@@ -150,6 +162,7 @@ if (loginForm) {
 
     var loginButton = document.getElementById("loginButton");
 
+    clearTimedMessage(authMessage);
     loginButton.disabled = true;
     loginButton.textContent = "Logging in...";
     var loginSucceeded = false;
@@ -161,7 +174,7 @@ if (loginForm) {
         return ensureUserProfile(userCredential.user);
       })
       .then(function () {
-        showMessage("Login successful! Redirecting...", "success");
+        showAuthNotification("Login successful! Redirecting...", "success");
 
         setTimeout(function () {
           window.location.href = "dashboard.html";
@@ -169,7 +182,7 @@ if (loginForm) {
       })
 
       .catch(function (error) {
-        showMessage(
+        showAuthNotification(
           loginSucceeded
             ? "You are logged in, but profile setup could not finish. Please try again."
             : getErrorMessage(error.code),
