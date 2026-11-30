@@ -1,0 +1,16 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+.netlify/
+
+# Firebase credentials
+*service-account*.json
+serviceAccountKey.json
+
+# Logs
+npm-debug.log*

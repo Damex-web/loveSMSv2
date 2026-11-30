@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Create and personalize a special message with Love SMS.">
+    <meta name="theme-color" content="#24152D">
+
+    <title>Create Your Message | Love SMS</title>
+    <link rel="manifest" href="../manifest.json">
+    <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../assets/icons/favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/editor.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/messages.css">
+</head>
+
+<body class="editor-page">
+
+    <header class="editor-header">
+        <div class="container editor-header-content">
+
+            <a href="../index.html" class="logo">
+                <span>♥</span> Love SMS
+            </a>
+
+            <div class="editor-header-actions">
+                <a href="templates.html" class="editor-back-link">
+                    ← Back to templates
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="editor-main">
+
+        <div class="container">
+
+            <div class="editor-heading">
+                <span class="hero-label">YOUR CREATION STUDIO</span>
+
+                <h1>Make it <span>personal.</span></h1>
+
+                <p>
+                    Add your personal touch and create something
+                    they'll love to receive.
+                </p>
+            </div>
+
+            <div class="editor-layout">
+
+                <!-- PERSONALIZATION FORM -->
+
+                <section class="editor-form-section">
+
+                    <div class="editor-section-heading">
+                        <h2>Personalize your message</h2>
+                        <p>Fill in the details below.</p>
+                    </div>
+
+                    <form id="editorForm">
+
+                        <div class="form-group">
+                            <label for="recipientName">
+                                Who is this for?
+                            </label>
+
+                            <input type="text" id="recipientName" placeholder="Enter their name" maxlength="40">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="senderName">
+                                Your name
+                            </label>
+
+                            <input type="text" id="senderName" placeholder="Enter your name" maxlength="40">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="messageTitle">
+                                Message title
+                            </label>
+
+                            <input type="text" id="messageTitle" placeholder="Enter a title" maxlength="70">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="messageContent">
+                                Your message
+                            </label>
+
+                            <textarea id="messageContent" rows="7" maxlength="1500"
+                                placeholder="Write something meaningful..."></textarea>
+
+                            <div class="character-count">
+                                <span id="characterCount">0</span>/1500
+                            </div>
+                        </div>
+
+                        <!-- IMAGE UPLOAD -->
+
+                        <div class="form-group">
+
+                            <label for="imageUpload">Add a personal photo (optional)</label>
+
+                            <div class="image-upload-box">
+
+                                <input type="file" id="imageUpload" accept="image/jpeg, image/png, image/webp">
+
+                                <label for="imageUpload" class="image-upload-label">
+                                    <span class="upload-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" focusable="false">
+                                            <path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v11H3V8a1 1 0 0 1 1-1Z"></path>
+                                            <circle cx="12" cy="13" r="4"></circle>
+                                            <circle cx="18" cy="10" r=".7"></circle>
+                                        </svg>
+                                    </span>
+                                    <strong>Choose an image</strong>
+                                    <small>JPG, PNG or WebP · Maximum 5 MB</small>
+                                </label>
+
+                            </div>
+
+                            <p id="imageError" class="image-error"></p>
+
+                            <button type="button" id="removeImage" class="remove-image" hidden>
+                                Remove photo
+                            </button>
+
+                        </div>
+
+                        <!-- AUDIO UPLOAD -->
+
+                        <div class="form-group">
+
+                            <label for="audioUpload">Add background music (optional)</label>
+
+                            <div class="audio-upload-box">
+
+                                <input type="file" id="audioUpload"
+                                    accept="audio/mpeg, audio/mp3, audio/wav, audio/ogg, audio/mp4">
+
+                                <label for="audioUpload" class="audio-upload-label">
+                                    <span class="upload-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" focusable="false">
+                                            <path d="M9 18V5l12-2v13"></path>
+                                            <circle cx="6" cy="18" r="3"></circle>
+                                            <circle cx="18" cy="16" r="3"></circle>
+                                        </svg>
+                                    </span>
+                                    <strong>Choose an audio file</strong>
+                                    <small>MP3, WAV, OGG or M4A · Maximum 10 MB</small>
+                                </label>
+
+                            </div>
+
+                            <p id="audioError" class="image-error"></p>
+
+                            <button type="button" id="removeAudio" class="remove-image" hidden>
+                                Remove audio
+                            </button>
+
+                        </div>
+
+                        <!-- BACKGROUND CUSTOMIZATION -->
+
+                        <div class="form-group">
+
+                            <label>Choose a background style</label>
+
+                            <div class="background-options">
+
+                                <button type="button" class="background-option bg-soft-option active"
+                                    data-background="soft" aria-label="Soft background" title="Soft"></button>
+
+                                <button type="button" class="background-option bg-gradient-option"
+                                    data-background="gradient" aria-label="Gradient background"
+                                    title="Gradient"></button>
+
+                                <button type="button" class="background-option bg-sunset-option"
+                                    data-background="sunset" aria-label="Sunset background" title="Sunset"></button>
+
+                                <button type="button" class="background-option bg-night-option" data-background="night"
+                                    aria-label="Night background" title="Night"></button>
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+                            <label>Choose a theme</label>
+
+                            <div class="theme-options">
+
+                                <button type="button" class="theme-option theme-rose active" data-theme="rose"
+                                    aria-label="Rose theme"></button>
+
+                                <button type="button" class="theme-option theme-purple" data-theme="purple"
+                                    aria-label="Purple theme"></button>
+
+                                <button type="button" class="theme-option theme-gold" data-theme="gold"
+                                    aria-label="Gold theme"></button>
+
+                                <button type="button" class="theme-option theme-dark" data-theme="dark"
+                                    aria-label="Dark theme"></button>
+
+                            </div>
+                        </div>
+
+                        <div class="editor-actions">
+
+                            <button type="button" id="saveDraft" class="btn btn-primary">
+                                Save Draft
+                            </button>
+
+                            <button type="button" id="publishCreation" class="btn btn-primary">
+                                Publish & Share
+                            </button>
+
+                            <button type="button" id="resetEditor" class="reset-editor">
+                                Reset message
+                            </button>
+
+                        </div>
+
+                        <p class="preview-note" role="note">
+                            Published messages and attached media can be viewed by anyone with the link.
+                            Avoid including sensitive information. See our
+                            <a href="privacy.html">privacy notice</a>.
+                        </p>
+
+                        <p id="saveMessage" class="auth-message"></p>
+
+                        <p id="publishMessage" class="auth-message"></p>
+
+
+                    </form>
+
+                    
+
+                </section>
+
+
+                <!-- LIVE PREVIEW -->
+
+                <section class="editor-preview-section">
+
+                    <div class="preview-heading">
+                        <div>
+                            <h2>Live preview</h2>
+                            <p>See how your creation looks.</p>
+                        </div>
+
+                        <span class="live-indicator">
+                            <span></span> LIVE
+                        </span>
+                    </div>
+
+                    <div class="live-preview-card" id="livePreview">
+
+                        <div class="preview-decoration">
+                            <span id="previewEmoji" aria-hidden="true"></span>
+                        </div>
+
+                        <div class="preview-image-container" id="previewImageContainer" hidden>
+                            <img src="" alt="Your selected photo" id="previewImage">
+                        </div>
+
+                        <div class="audio-preview-container" id="audioPreviewContainer" hidden>
+                            <audio id="previewAudio" controls aria-label="Preview selected background audio"></audio>
+                        </div>
+
+                        <div class="preview-message">
+
+                            <p class="preview-recipient" id="previewRecipient">
+                                To Someone Special
+                            </p>
+
+                            <h2 id="previewTitle">
+                                My Love Letter
+                            </h2>
+
+                            <div class="preview-divider"></div>
+
+                            <p class="preview-message-text" id="previewMessage">
+                                Your beautiful message will appear here.
+                                Start typing in the editor to personalize it.
+                            </p>
+
+                            <p class="preview-sender">
+                                With love,
+                                <strong id="previewSender">Your Name</strong>
+                            </p>
+
+                        </div>
+
+                        <div class="preview-bottom-decoration">♥</div>
+
+                    </div>
+
+                    <p class="preview-note">
+                        This is a preview of your message.
+                    </p>
+
+                </section>
+
+            </div>
+
+            <!-- Publish Success Popup -->
+            <div id="publishModal" class="publish-modal" hidden>
+            
+                <div class="publish-popup">
+            
+                    <button type="button" id="closePublishModal" class="close-popup">
+                        &times;
+                    </button>
+            
+                    <div class="publish-icon">❤️</div>
+            
+                    <h3>Your message is ready!</h3>
+            
+                    <p>
+                        Your creation has been published successfully.
+                        Share it with someone special.
+                    </p>
+            
+                    <label for="shareLink">Your sharing link</label>
+            
+                    <input type="text" id="shareLink" readonly>
+            
+                    <button type="button" id="copyShareLink" class="btn btn-primary">
+                        Copy Link
+                    </button>
+            
+                    <button type="button" id="shareWhatsApp" class="whatsapp-button">
+                        <span>Share on WhatsApp</span>
+                    </button>
+            
+                    <a href="#" id="openSharedMessage" target="_blank" rel="noopener noreferrer">
+                        View Published Message
+                    </a>
+            
+                </div>
+            
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-content">
+    
+            <div class="footer-brand">
+                <a href="../index.html" class="logo">
+                    <span class="logo-icon">♥</span>
+                    Love SMS<span>.</span>
+                </a>
+    
+                <p>Making every moment a little more special.</p>
+            </div>
+    
+            <div class="footer-links">
+                <a href="../index.html#home">Home</a>
+                <a href="../index.html#occasions">Occasions</a>
+                <a href="../index.html#templates">Templates</a>
+                <a href="privacy.html">Privacy</a>
+                <a href="login.html" data-auth-link data-home-auth-link
+                    data-login-href="login.html" data-signup-href="signup.html"
+                    data-dashboard-href="dashboard.html">
+                    Login
+                </a>
+            </div>
+    
+            <div class="footer-bottom">
+                <p>© 2026 Love SMS. All rights reserved.</p>
+                <p>Made with ♥ by DCY.</p>
+            </div>
+    
+        </div>
+    </footer>
+
+    <script src="../js/template-data.js"></script>
+    <script type="module" src="../js/app.js"></script>
+    <script type="module" src="../js/editor.js"></script>
+    <script type="module" src="../js/publish.js"></script>
+
+</body>
+
+</html>

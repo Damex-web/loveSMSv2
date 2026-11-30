@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#24152D">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Someone made a special message for you with Love SMS. Open it and share the moment.">
+
+    <title>A Special Message for You | Love SMS</title>
+    <link rel="manifest" href="../manifest.json">
+    <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../assets/icons/favicon.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Love SMS">
+    <meta property="og:title" content="A Special Message for You | Love SMS">
+    <meta property="og:description" content="Someone made a personalized message for you. Open it and share the moment.">
+    <meta property="og:image" content="https://lovesms.netlify.app/assets/images/lovesms-social-banner.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Love SMS: Create, personalize, and share a heartfelt digital message.">
+    <meta property="og:url" content="https://lovesms.netlify.app/pages/view.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="A Special Message for You | Love SMS">
+    <meta name="twitter:description" content="Someone made a personalized message for you. Open it and share the moment.">
+    <meta name="twitter:image" content="https://lovesms.netlify.app/assets/images/lovesms-social-banner.png">
+    <meta name="twitter:image:alt" content="Love SMS: Create, personalize, and share a heartfelt digital message.">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/view.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/messages.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="view-page">
+
+    <!-- HEADER -->
+    <header class="navbar">
+        <div class="container nav-content">
+    
+            <a href="../index.html" class="logo">
+                <span class="logo-icon">♥</span>
+                Love SMS<span>.</span>
+            </a>
+    
+            <div>
+                <a href="signup.html" class="view-header-button">
+                    Create Your Own
+                </a>
+                <a href="login.html" class="view-header-button" data-auth-link data-login-href="login.html"
+                    data-dashboard-href="dashboard.html">
+                    Login
+                </a>
+            </div>
+    
+        </div>
+    </header>
+
+    <main class="view-main">
+
+        <div class="view-intro">
+            <span class="view-heart" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                    <path d="M20.8 8.7c0 5.2-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.7A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.5Z"></path>
+                </svg>
+            </span>
+            <p>Someone has a special message for you</p>
+        </div>
+
+        <div id="loadingMessage" class="view-status">
+            <div class="view-loader"></div>
+            <p>Opening your special message...</p>
+        </div>
+
+        <div id="errorMessage" class="view-status view-error" hidden>
+            <div class="view-error-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" focusable="false">
+                    <rect x="5" y="9" width="38" height="30" rx="4"></rect>
+                    <path d="m6 12 18 14 18-14"></path>
+                    <path d="M24 34s-4-2.4-4-5a2.1 2.1 0 0 1 4-1.1 2.1 2.1 0 0 1 4 1.1c0 2.6-4 5-4 5Z"></path>
+                </svg>
+            </div>
+            <h2>Message not found</h2>
+            <p id="errorText">
+                This message may have been removed or the link may be incorrect.
+            </p>
+            <a href="../index.html" class="view-primary-button">
+                Go to Love SMS
+            </a>
+        </div>
+
+        <article id="sharedMessage" class="shared-card" hidden>
+
+            <div class="shared-card-top">
+                <span id="messageCategory" class="message-category">
+                    SPECIAL MESSAGE
+                </span>
+                <span class="card-heart">♥</span>
+            </div>
+
+            <p class="message-to">
+                A message for
+                <strong id="recipientName"></strong>
+            </p>
+
+            <h1 id="messageTitle"></h1>
+
+            <div class="message-divider">
+                <span>♥</span>
+            </div>
+
+            <div id="sharedMedia" class="shared-media" hidden></div>
+
+            <div id="messageContent" class="shared-message-content"></div>
+
+            <div class="message-signature">
+                <span>With love,</span>
+                <strong id="senderName"></strong>
+            </div>
+
+            <div class="shared-card-bottom">
+                Made with <span>♥</span> on Love SMS
+            </div>
+
+        </article>
+
+        <section id="shareActions" class="view-actions" hidden>
+
+            <h2>Want to create something special?</h2>
+
+            <p>
+                Create your own personalized message and share it
+                with someone you care about.
+            </p>
+
+            <a href="create.html" class="view-primary-button">
+                Create Your Own Message
+            </a>
+
+            <div class="view-account-links">
+                <span>Already have an account?</span>
+                <a href="login.html">Log In</a>
+                <span class="account-separator">|</span>
+                <a href="signup.html">Sign Up</a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+    
+        <div class="container footer-content">
+    
+            <div class="footer-brand">
+                <a href="../index.html" class="logo">
+                    <span class="logo-icon">♥</span>
+                    Love SMS<span>.</span>
+                </a>
+    
+                <p>
+                    Making every moment a little more special.
+                </p>
+            </div>
+    
+            <div class="footer-links">
+                <a href="/index.html#home">Home</a>
+                <a href="/index.html#occasions">Occasions</a>
+                <a href="/index.html#templates">Templates</a>
+                <a href="privacy.html">Privacy</a>
+                <a href="login.html" data-auth-link data-home-auth-link
+                    data-login-href="login.html" data-signup-href="signup.html"
+                    data-dashboard-href="dashboard.html">
+                    Login
+                </a>
+            </div>
+    
+            <div class="footer-bottom">
+                <p>
+                    © 2026 Love SMS. All rights reserved.
+                </p>
+    
+                <p>Made with ♥ by DCY.</p>
+            </div>
+    
+        </div>
+    
+    </footer>
+
+    <script type="module" src="../js/app.js"></script>
+    <script type="module" src="../js/view.js"></script>
+
+</body>
+
+</html>

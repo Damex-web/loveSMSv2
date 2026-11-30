@@ -1,0 +1,93 @@
+.profile-icon {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.footer-links [data-auth-link] {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.auth-message {
+  display: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-top: 10px;
+}
+
+.auth-message.show {
+  display: block;
+}
+
+.auth-message.error {
+  background: #fde8e8;
+  color: #a52a2a;
+}
+
+.auth-message.success {
+  background: #e7f8ed;
+  color: #247a43;
+}
+
+.auth-message.info {
+  background: #e8f2fc;
+  color: #245b8f;
+}
+
+.image-error.error {
+  color: #a52a2a;
+}
+
+.image-error.success {
+  color: #247a43;
+}
+
+.image-error.info {
+  color: #245b8f;
+}
+
+.app-notification {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1000;
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 14px 18px;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  font-size: 0.95rem;
+}
+
+.app-notification.error {
+  background: #fde8e8;
+  color: #a52a2a;
+}
+
+.app-notification.success {
+  background: #e7f8ed;
+  color: #247a43;
+}
+
+.app-notification.info {
+  background: #e8f2fc;
+  color: #245b8f;
+}
+
+@media (max-width: 600px) {
+  .nav-actions [data-auth-link] {
+    display: inline-flex;
+  }
+
+  .app-notification {
+    right: 16px;
+    bottom: 16px;
+  }
+}

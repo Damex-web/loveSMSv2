@@ -1,0 +1,166 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function ownsResource() {
+      return signedIn() && resource.data.ownerUid == request.auth.uid;
+    }
+
+    function validCreation(data) {
+      return data.keys().hasOnly([
+          "ownerUid",
+          "templateId",
+          "category",
+          "recipientName",
+          "senderName",
+          "title",
+          "message",
+          "theme",
+          "background",
+          "createdAt",
+          "updatedAt",
+          "imagePath",
+          "audioPath"
+        ])
+        && data.keys().hasAll([
+          "ownerUid",
+          "templateId",
+          "category",
+          "recipientName",
+          "senderName",
+          "title",
+          "message",
+          "theme",
+          "background",
+          "createdAt",
+          "updatedAt"
+        ])
+        && data.ownerUid == request.auth.uid
+        && data.templateId is string
+        && data.category in [
+          "love",
+          "birthday",
+          "apology",
+          "friendship",
+          "anniversary",
+          "celebration"
+        ]
+        && data.recipientName is string
+        && data.recipientName.size() <= 40
+        && data.senderName is string
+        && data.senderName.size() <= 40
+        && data.title is string
+        && data.title.size() <= 70
+        && data.message is string
+        && data.message.size() <= 1500
+        && data.theme in ["rose", "purple", "gold", "dark"]
+        && data.background in ["soft", "gradient", "sunset", "night"]
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && (!("imagePath" in data)
+          || (data.imagePath is string && data.imagePath.size() <= 500))
+        && (!("audioPath" in data)
+          || (data.audioPath is string && data.audioPath.size() <= 500));
+    }
+
+    function validPublishedMessage(data) {
+      return data.keys().hasOnly([
+          "ownerUid",
+          "templateId",
+          "category",
+          "recipientName",
+          "senderName",
+          "title",
+          "message",
+          "theme",
+          "background",
+          "createdAt",
+          "publishedAt"
+        ])
+        && data.keys().hasAll([
+          "ownerUid",
+          "templateId",
+          "category",
+          "recipientName",
+          "senderName",
+          "title",
+          "message",
+          "theme",
+          "background",
+          "createdAt",
+          "publishedAt"
+        ])
+        && data.ownerUid == request.auth.uid
+        && data.templateId is string
+        && data.category in [
+          "love",
+          "birthday",
+          "apology",
+          "friendship",
+          "anniversary",
+          "celebration"
+        ]
+        && data.recipientName is string
+        && data.recipientName.size() <= 40
+        && data.senderName is string
+        && data.senderName.size() <= 40
+        && data.title is string
+        && data.title.size() <= 70
+        && data.message is string
+        && data.message.size() <= 1500
+        && data.theme in ["rose", "purple", "gold", "dark"]
+        && data.background in ["soft", "gradient", "sunset", "night"]
+        && data.createdAt is timestamp
+        && data.publishedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get, list: if signedIn() && request.auth.uid == userId;
+      allow create: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly([
+          "displayName",
+          "email",
+          "createdAt",
+          "updatedAt"
+        ])
+        && request.resource.data.keys().hasAll([
+          "displayName",
+          "email",
+          "createdAt",
+          "updatedAt"
+        ])
+        && request.resource.data.displayName is string
+        && request.resource.data.email is string
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt is timestamp;
+      allow update, delete: if false;
+    }
+
+    match /creations/{creationId} {
+      allow get, list: if ownsResource();
+      allow create: if signedIn() && validCreation(request.resource.data);
+      allow update: if ownsResource()
+        && validCreation(request.resource.data)
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if false;
+    }
+
+    match /published/{shareId} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if signedIn()
+        && validPublishedMessage(request.resource.data);
+      allow update: if false;
+      allow delete: if ownsResource();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

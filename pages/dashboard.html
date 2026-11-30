@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Manage your Love SMS drafts, published messages, and account.">
+    <meta name="theme-color" content="#24152D">
+
+    <title>My Dashboard | Love SMS</title>
+    <link rel="manifest" href="../manifest.json">
+    <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../assets/icons/favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/auth.css">
+    <link rel="stylesheet" href="../css/messages.css">
+</head>
+
+<body class="dashboard-page">
+
+    <header class="dashboard-header">
+        <div class="container dashboard-nav">
+
+            <a href="../index.html" class="logo">
+                Love SMS<span>.</span>
+            </a>
+
+            <div class="dashboard-actions">
+                <button id="logoutButton" class="btn btn-primary">
+                    Log Out
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="dashboard-main container">
+
+        <section class="dashboard-welcome">
+
+            <p class="dashboard-label">YOUR PERSONAL SPACE</p>
+
+            <h1>
+                Welcome, <span id="userName">...</span> 💕
+            </h1>
+
+            <p>
+                Ready to create something special today?
+            </p>
+
+            <a href="templates.html" class="btn btn-primary">
+                Create Something Special
+            </a>
+
+        </section>
+
+        <section class="dashboard-section">
+
+            <h2>My Love SMS</h2>
+
+            <p class="dashboard-description">
+                Your saved creations are waiting for you.
+            </p>
+
+            <!-- Loading message -->
+            <p id="creationsLoading">Loading your creations...</p>
+
+            <!-- Saved creations appear here -->
+            <div id="creationsList" class="creations-list"></div>
+            <button type="button" id="loadMoreCreations" class="btn btn-secondary" hidden>
+                Load more drafts
+            </button>
+
+            <!-- Empty state -->
+            <div id="dashboardEmpty" class="dashboard-empty" hidden>
+
+                <div class="empty-icon">💌</div>
+
+                <h3>Your creations will live here</h3>
+
+                <p>
+                    You haven't saved any creations yet.
+                    Start by choosing a template and making it yours.
+                </p>
+
+                <a href="templates.html" class="btn btn-primary">
+                    Explore Templates
+                </a>
+
+            </div>
+
+            <!-- Error message -->
+            <p id="creationsError" class="auth-message"></p>
+
+        </section>
+
+        <section class="dashboard-section" id="publishedCreationsSection">
+
+            <h2>My Published Messages</h2>
+
+            <p class="dashboard-description">
+                View, share, and manage the messages you've published.
+            </p>
+
+            <p id="publishedLoading">Loading your published messages...</p>
+
+            <div id="publishedList" class="published-list"></div>
+            <button type="button" id="loadMorePublished" class="btn btn-secondary" hidden>
+                Load more published messages
+            </button>
+
+            <div id="publishedEmpty" class="dashboard-empty" hidden>
+                <div class="empty-icon" aria-hidden="true">🔗</div>
+                <h3>No published messages yet</h3>
+                <p>Messages you publish will appear here so you can view and share them.</p>
+                <a href="templates.html" class="btn btn-primary">Explore Templates</a>
+            </div>
+
+            <p id="publishedError" class="auth-message" role="status"></p>
+
+        </section>
+
+        <section class="dashboard-account">
+
+            <h2>Account Information</h2>
+
+            <div class="account-info">
+                <p><strong>Name:</strong> <span id="accountName">...</span></p>
+                <p><strong>Email:</strong> <span id="accountEmail">...</span></p>
+            </div>
+
+        </section>
+
+    </main>
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-content">
+
+            <div class="footer-brand">
+                <a href="../index.html" class="logo">
+                    <span class="logo-icon">♥</span>
+                    Love SMS<span>.</span>
+                </a>
+
+                <p>Making every moment a little more special.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="../index.html#home">Home</a>
+                <a href="../index.html#occasions">Occasions</a>
+                <a href="../index.html#templates">Templates</a>
+                <a href="privacy.html">Privacy</a>
+                <a href="#publishedCreationsSection" id="lastPublishedMessageLink" target="_blank"
+                    title="View Last Published Message" hidden>
+                    VLPM
+                </a>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Love SMS. All rights reserved.</p>
+                <p>Made with ♥ by DCY.</p>
+            </div>
+
+        </div>
+    </footer>
+
+    <script type="module" src="../js/app.js"></script>
+    <script type="module" src="../js/dashboard.js"></script>
+
+</body>
+
+</html>

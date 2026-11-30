@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Learn what Love SMS stores, how published messages and media are shared, and how to manage your creations.">
+    <meta name="author" content="DCY (OKUNLOLA Damilola)">
+    <meta name="theme-color" content="#24152D">
+    <title>Privacy & Sharing | Love SMS</title>
+    <link rel="canonical" href="https://lovesms.netlify.app/pages/privacy.html">
+    <link rel="manifest" href="../manifest.json">
+    <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../assets/icons/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/messages.css">
+    <link rel="stylesheet" href="../css/privacy.css">
+</head>
+
+<body class="privacy-page">
+    <header class="navbar privacy-navbar">
+        <div class="container nav-content">
+            <a href="../index.html" class="logo">
+                <span class="logo-icon" aria-hidden="true">♥</span>
+                Love SMS<span>.</span>
+            </a>
+            <nav class="privacy-nav" aria-label="Main navigation">
+                <a href="../index.html">Home</a>
+                <a href="templates.html">Templates</a>
+                <a href="login.html" class="btn btn-secondary" data-auth-link data-home-auth-link
+                    data-login-href="login.html" data-signup-href="signup.html"
+                    data-dashboard-href="dashboard.html">
+                    Login
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="privacy-hero">
+            <div class="container privacy-hero-content">
+                <div class="privacy-hero-copy">
+                    <span class="privacy-kicker"><span aria-hidden="true">♥</span> YOUR MESSAGES, YOUR CHOICE</span>
+                    <h1>Made with love.<br><span>Handled with care.</span></h1>
+                    <p>
+                        A clear guide to what Love SMS stores, what happens when you share a message,
+                        and how you stay in control of your creations.
+                    </p>
+                    <a class="btn btn-primary" href="templates.html">Explore templates</a>
+                </div>
+                <div class="privacy-hero-art" aria-hidden="true">
+                    <div class="privacy-envelope">
+                        <span>♥</span>
+                        <strong>A little note<br>about your privacy</strong>
+                        <small>LOVE SMS</small>
+                    </div>
+                    <span class="privacy-sparkle privacy-sparkle-one">✦</span>
+                    <span class="privacy-sparkle privacy-sparkle-two">♥</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="privacy-main container" aria-label="Privacy information">
+            <div class="privacy-summary">
+                <span class="privacy-summary-icon" aria-hidden="true">✉</span>
+                <p><strong>The short version:</strong> drafts are for your account. Published messages and their media
+                    can be seen by anyone with the sharing link.</p>
+            </div>
+
+            <div class="privacy-sections">
+                <article class="privacy-card">
+                    <span class="privacy-card-icon privacy-icon-pink" aria-hidden="true">01</span>
+                    <div>
+                        <h2>Information stored</h2>
+                        <p>
+                            When you create an account, Love SMS stores your email address and display name.
+                            Drafts can include recipient and sender names, a title, message text, and appearance settings.
+                            If you add a photo or audio file, the file is stored with your creation.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="privacy-card">
+                    <span class="privacy-card-icon privacy-icon-purple" aria-hidden="true">02</span>
+                    <div>
+                        <h2>Service providers</h2>
+                        <p>
+                            Firebase provides account authentication and database storage. Supabase stores uploaded
+                            media. Netlify hosts the website and runs server-side functions used for media operations.
+                            Google Fonts is used to load the site's typefaces. These providers process requests as
+                            needed to deliver the service and are subject to their own privacy terms.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="privacy-card privacy-card-sharing">
+                    <span class="privacy-card-icon privacy-icon-gold" aria-hidden="true">03</span>
+                    <div>
+                        <h2>Published messages</h2>
+                        <p>
+                            Drafts are intended for your account. When you publish, the message becomes available to
+                            anyone who has its sharing link. Photos and audio attached to a published message are copied
+                            to public media storage. A link should not be treated as a password; avoid publishing
+                            sensitive information.
+                        </p>
+                        <p>
+                            You can delete drafts and published messages from your dashboard. Deleting a published
+                            message removes its shareable record and associated published media through the app's
+                            deletion flow.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="privacy-card">
+                    <span class="privacy-card-icon privacy-icon-rose" aria-hidden="true">04</span>
+                    <div>
+                        <h2>Retention and requests</h2>
+                        <p>
+                            Drafts and published messages remain available until you delete them. The app does not
+                            currently provide self-service account deletion. For account deletion or privacy questions,
+                            contact the developer through the
+                            <a href="https://github.com/Damex-web">Love SMS developer's GitHub profile</a>.
+                        </p>
+                    </div>
+                </article>
+            </div>
+
+            <aside class="privacy-contact">
+                <span aria-hidden="true">💌</span>
+                <div>
+                    <h2>Questions about your data?</h2>
+                    <p>Reach out to the Love SMS developer through GitHub for privacy or account deletion requests.</p>
+                </div>
+                <a href="https://github.com/Damex-web" class="btn btn-secondary">Contact the developer</a>
+            </aside>
+
+            <p class="privacy-updated">
+                Updated November 30, 2026. This is a plain-language product notice; the site owner should review it
+                for the laws and contact requirements that apply to the service.
+            </p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <a href="../index.html" class="logo">
+                    <span class="logo-icon" aria-hidden="true">♥</span>
+                    Love SMS<span>.</span>
+                </a>
+                <p>Making every moment a little more special.</p>
+            </div>
+            <div class="footer-links">
+                <a href="../index.html">Home</a>
+                <a href="templates.html">Templates</a>
+                <a href="login.html" data-auth-link data-home-auth-link
+                    data-login-href="login.html" data-signup-href="signup.html"
+                    data-dashboard-href="dashboard.html">
+                    Login
+                </a>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Love SMS. All rights reserved.</p>
+                <p>Made with ♥ by DCY.</p>
+            </div>
+        </div>
+    </footer>
+    <script type="module" src="../js/app.js"></script>
+</body>
+
+</html>

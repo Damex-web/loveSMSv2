@@ -1,0 +1,422 @@
+/* =================================
+   LOVE SMS - RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 900px) {
+  .hero-content {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .hero-visual {
+    min-height: 320px;
+  }
+
+  .section-padding {
+    padding: 65px 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 12px 0;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-actions .btn-secondary {
+    display: none;
+  }
+
+  .nav-actions [data-auth-link] {
+    display: inline-flex;
+  }
+
+  .nav-content {
+    gap: 12px;
+  }
+
+  .nav-actions {
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+
+  .nav-actions .btn-primary {
+    display: none;
+  }
+
+  .nav-actions [data-auth-link] {
+    padding: 10px 15px;
+    white-space: nowrap;
+  }
+
+  .logo {
+    flex-shrink: 0;
+    font-size: 1.2rem;
+    gap: 6px;
+  }
+
+  .logo-icon {
+    font-size: 1.45rem;
+  }
+
+  .menu-toggle {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    font-size: 1.45rem;
+  }
+
+  .nav-links {
+    top: calc(100% + 8px);
+    z-index: 2;
+    gap: 0;
+    padding: 8px;
+  }
+
+  .nav-links a {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 8px;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    background: #fff1f4;
+  }
+
+  .hero {
+    padding: 65px 0;
+  }
+
+  @media (max-width: 380px) {
+    .nav-actions [data-auth-link][data-authenticated="true"] span {
+      display: none;
+    }
+
+    .nav-actions [data-auth-link][data-authenticated="true"] {
+      width: 40px;
+      justify-content: center;
+      padding: 10px;
+    }
+  }
+
+  .hero h1 {
+    font-size: 2.8rem;
+    letter-spacing: -1px;
+  }
+
+  .hero-text {
+    font-size: 0.95rem;
+  }
+
+  .hero-visual {
+    min-height: 270px;
+    padding: 20px;
+    border-radius: 25px;
+  }
+
+  .hero-card {
+    padding: 25px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .hero-buttons .btn {
+    width: 100%;
+  }
+}
+
+/* HOMEPAGE RESPONSIVENESS */
+
+.menu-toggle {
+  display: none;
+  background: transparent;
+  color: var(--text-main);
+  font-size: 1.6rem;
+}
+
+@media (max-width: 900px) {
+  .nav-content {
+    position: relative;
+    gap: 16px;
+  }
+
+  .logo {
+    flex-shrink: 0;
+    font-size: 1.35rem;
+    white-space: nowrap;
+  }
+
+  .nav-actions {
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+
+  .menu-toggle {
+    display: block;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    font-size: 1.45rem;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 2;
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px;
+    border-radius: 15px;
+    background: #ffffff;
+    box-shadow: var(--shadow);
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links a {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 8px;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    background: #fff1f4;
+  }
+}
+
+@media (max-width: 900px) {
+  .occasion-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .template-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .steps-grid {
+    gap: 15px;
+  }
+
+  .step-card {
+    padding: 25px 15px;
+  }
+}
+
+@media (max-width: 600px) {
+  .nav-content {
+    position: relative;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .occasion-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .occasion-card {
+    padding: 18px 14px;
+  }
+
+  .occasion-card h3 {
+    font-size: 0.9rem;
+  }
+
+  .occasion-card p {
+    font-size: 0.78rem;
+  }
+
+  .template-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .template-image {
+    min-height: 150px;
+    padding: 15px;
+  }
+
+  .template-image h3 {
+    font-size: 1.1rem;
+  }
+
+  .template-info {
+    padding: 12px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* =====================================
+   TEMPLATE GALLERY RESPONSIVENESS
+===================================== */
+
+@media (max-width: 900px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .category-filters {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .gallery-hero {
+    padding: 65px 0 50px;
+  }
+
+  .gallery-hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .gallery-section {
+    padding: 45px 0 70px;
+  }
+
+  .category-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding-bottom: 12px;
+    margin-bottom: 35px;
+    scrollbar-width: none;
+  }
+
+  .category-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-btn {
+    flex-shrink: 0;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .gallery-art {
+    min-height: 210px;
+  }
+
+  .gallery-search {
+    margin-bottom: 25px;
+  }
+
+  .preview-content {
+    max-width: 100%;
+  }
+
+  .preview-actions {
+    flex-direction: column;
+  }
+}
+
+/* CREATION STUDIO RESPONSIVE */
+
+@media (max-width: 900px) {
+  .editor-layout {
+    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .editor-form-section,
+  .editor-preview-section {
+    position: static;
+    width: 100%;
+  }
+
+  .live-preview-card {
+    min-height: 400px;
+  }
+}
+
+@media (max-width: 600px) {
+  .editor-main {
+    padding: 35px 0 55px;
+  }
+
+  .editor-heading {
+    margin-bottom: 30px;
+  }
+
+  .editor-heading h1 {
+    font-size: 34px;
+  }
+
+  .editor-header {
+    padding: 15px 0;
+  }
+
+  .editor-back-link {
+    font-size: 12px;
+  }
+
+  .editor-form-section,
+  .editor-preview-section {
+    width: 100%;
+    padding: 20px 16px;
+    border-radius: 15px;
+  }
+
+  .editor-layout {
+    gap: 20px;
+  }
+
+  .live-preview-card {
+    min-height: 380px;
+    padding: 28px 18px;
+  }
+
+  .preview-message-text {
+    font-size: 13px;
+  }
+}

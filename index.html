@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Create personalized digital messages for birthdays, love, anniversaries and more. Choose a template, make it yours, and share a special moment.">
+    <meta name="keywords"
+        content="personalized digital messages, online love letters, birthday messages, anniversary messages, apology messages, friendship messages, digital greeting cards, message templates, shareable messages">
+    <meta name="author" content="DCY (OKUNLOLA Damilola)">
+    <meta name="theme-color" content="#24152D">
+
+    <title>Love SMS | Create Personalized Messages to Share</title>
+    <link rel="canonical" href="https://lovesms.netlify.app/">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/icons/favicon.svg">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Love SMS">
+    <meta property="og:title" content="Love SMS | Create Personalized Messages to Share">
+    <meta property="og:description"
+        content="Turn your feelings into beautiful digital messages. Choose a template, personalize it, and share something special.">
+    <meta property="og:image" content="https://lovesms.netlify.app/assets/images/lovesms-social-banner.png">
+    <meta property="og:image:secure_url" content="https://lovesms.netlify.app/assets/images/lovesms-social-banner.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Love SMS: Create, personalize, and share a heartfelt digital message.">
+    <meta property="og:url" content="https://lovesms.netlify.app/">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Love SMS | Create Personalized Messages to Share">
+    <meta name="twitter:description"
+        content="Turn your feelings into beautiful digital messages. Choose a template, personalize it, and share something special.">
+    <meta name="twitter:image" content="https://lovesms.netlify.app/assets/images/lovesms-social-banner.png">
+    <meta name="twitter:image:alt" content="Love SMS: Create, personalize, and share a heartfelt digital message.">
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": "Love SMS",
+            "url": "https://lovesms.netlify.app/",
+            "description": "Create personalized digital messages for birthdays, love, anniversaries, apologies, friendship, and other special occasions.",
+            "author": {
+                "@type": "Person",
+                "name": "DCY (OKUNLOLA Damilola)"
+            },
+            "publisher": {
+                "@type": "Organization",
+                "name": "Love SMS",
+                "url": "https://lovesms.netlify.app/"
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/messages.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <div class="container nav-content">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">♥</span>
+                Love SMS<span>.</span>
+            </a>
+
+            <nav class="nav-links" id="navMenu">
+                <a href="#home" class="active">Home</a>
+                <a href="#occasions">Occasions</a>
+                <a href="#templates">Templates</a>
+                <a href="#how-it-works">How it works</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="pages/login.html" class="btn btn-secondary" data-auth-link data-home-auth-link
+                    data-login-href="pages/login.html" data-signup-href="pages/signup.html"
+                    data-dashboard-href="pages/dashboard.html">
+                    Login
+                </a>
+
+                <a href="pages/create.html" class="btn btn-primary">
+                    Create Now
+                </a>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+                ☰
+            </button>
+
+        </div>
+    </header>
+
+
+
+    <!-- HERO SECTION -->
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="container hero-content">
+
+                <div class="hero-info">
+
+                    <span class="hero-label">
+                        ✨ Make every moment special
+                    </span>
+
+                    <h1>
+                        Make someone
+                        <span>feel special.</span>
+                    </h1>
+
+                    <p class="hero-text">
+                        Turn your feelings into beautiful digital
+                        experiences. Create personalized messages,
+                        surprises and memories worth sharing.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="pages/create.html" class="btn btn-primary">
+                            Start Creating ♥
+                        </a>
+
+                        <a href="pages/templates.html" class="btn btn-secondary">
+                            Explore Templates
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- HERO PREVIEW -->
+                <div class="hero-visual">
+
+                    <div class="hero-card">
+
+                        <div class="heart" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" focusable="false">
+                                <rect x="5" y="9" width="38" height="30" rx="4"></rect>
+                                <path d="m6 12 18 14 18-14"></path>
+                                <path d="M24 34s-4-2.4-4-5a2.1 2.1 0 0 1 4-1.1 2.1 2.1 0 0 1 4 1.1c0 2.6-4 5-4 5Z"></path>
+                            </svg>
+                        </div>
+
+                        <h3>A Little Something For You</h3>
+
+                        <p>
+                            Some feelings deserve more
+                            than just ordinary words.
+                        </p>
+
+                        <div style="margin-top: 20px;">
+                            <span style="color: #FF789B;">
+                                Made with love ♥
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- OCCASIONS SECTION -->
+        <section class="occasions section-padding" id="occasions">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="hero-label">Find your moment</span>
+
+                    <h2 class="section-title">
+                        What are we celebrating?
+                    </h2>
+
+                    <p class="section-description">
+                        Whatever the occasion, there's a beautiful
+                        way to make someone feel special.
+                    </p>
+                </div>
+
+                <div class="occasion-grid">
+
+                    <a href="pages/templates.html?category=love" class="occasion-card">
+                        <div class="occasion-icon pink" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <path d="M20.8 8.7c0 5.2-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.7A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.5Z"></path>
+                            </svg>
+                        </div>
+                        <h3>Love & Romance</h3>
+                        <p>Say what's in your heart.</p>
+                    </a>
+
+                    <a href="pages/templates.html?category=birthday" class="occasion-card">
+                        <div class="occasion-icon yellow" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <path d="M4 13h16v7H4zM4 16c2-2 4 2 6 0s4 2 6 0 4 2 4 0M8 3v4m4-4v4m4-4v4M6 9h12v4"></path>
+                            </svg>
+                        </div>
+                        <h3>Birthday</h3>
+                        <p>Make their day unforgettable.</p>
+                    </a>
+
+                    <a href="pages/templates.html?category=apology" class="occasion-card">
+                        <div class="occasion-icon purple" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <path d="M20.8 8.7c0 5.2-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.7A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.5Z"></path>
+                                <path d="m13 7-2 4 3 1-3 5"></path>
+                            </svg>
+                        </div>
+                        <h3>Apology</h3>
+                        <p>Let your heart speak.</p>
+                    </a>
+
+                    <a href="pages/templates.html?category=friendship" class="occasion-card">
+                        <div class="occasion-icon green" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <circle cx="9" cy="8" r="3"></circle>
+                                <path d="M3.5 20v-1.5a5.5 5.5 0 0 1 11 0V20zM16 5.2a3 3 0 0 1 0 5.6m1 3.2a5.5 5.5 0 0 1 3.5 5.1V20h-3"></path>
+                            </svg>
+                        </div>
+                        <h3>Friendship</h3>
+                        <p>Celebrate special connections.</p>
+                    </a>
+
+                    <a href="pages/templates.html?category=anniversary" class="occasion-card">
+                        <div class="occasion-icon pink" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <circle cx="9" cy="14" r="6"></circle>
+                                <circle cx="15" cy="14" r="6"></circle>
+                                <path d="m10.5 3 1.5-1 1.5 1L12 7z"></path>
+                            </svg>
+                        </div>
+                        <h3>Anniversary</h3>
+                        <p>Celebrate your beautiful journey.</p>
+                    </a>
+
+                    <a href="pages/templates.html?category=celebration" class="occasion-card">
+                        <div class="occasion-icon yellow" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <path d="m5 19 8-8M7 21l2-2m-5-3 2-2m7-5 2-2m1 5 2-2m0-5 2-2M3 5l2 1m5-4v2m9 2 2 1"></path>
+                                <path d="m5 19-2 2"></path>
+                            </svg>
+                        </div>
+                        <h3>Celebrations</h3>
+                        <p>Share happiness and good news.</p>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TEMPLATES SECTION -->
+        <section class="templates-section section-padding" id="templates">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="hero-label">Made with creativity</span>
+
+                    <h2 class="section-title">
+                        Discover beautiful templates.
+                    </h2>
+
+                    <p class="section-description">
+                        Start with a design you love and make it
+                        uniquely yours.
+                    </p>
+                </div>
+
+                <div class="template-grid">
+
+                    <article class="template-card">
+
+                        <div class="template-image love-bg">
+                            <div class="template-card-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" focusable="false">
+                                    <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                                    <path d="m3 7 9 6 9-6"></path>
+                                    <path d="M12 16s-2.5-1.5-2.5-3.1a1.4 1.4 0 0 1 2.5-.8 1.4 1.4 0 0 1 2.5.8C14.5 14.5 12 16 12 16Z"></path>
+                                </svg>
+                            </div>
+                            <h3>My Love Letter</h3>
+                            <p>To someone special</p>
+                        </div>
+
+                        <div class="template-info">
+                            <div>
+                                <h3>Forever Yours</h3>
+                                <p>Love & Romance</p>
+                            </div>
+
+                            <a href="pages/create.html?template=love-letter" class="template-action">
+                                Create →
+                            </a>
+                        </div>
+
+                    </article>
+
+
+                    <article class="template-card">
+
+                        <div class="template-image birthday-bg">
+                            <div class="template-card-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" focusable="false">
+                                    <path d="M4 13h16v7H4zM4 16c2-2 4 2 6 0s4 2 6 0 4 2 4 0M8 3v4m4-4v4m4-4v4M6 9h12v4"></path>
+                                </svg>
+                            </div>
+                            <h3>Happy Birthday!</h3>
+                            <p>Make a wish</p>
+                        </div>
+
+                        <div class="template-info">
+                            <div>
+                                <h3>Birthday Surprise</h3>
+                                <p>Birthday</p>
+                            </div>
+
+                            <a href="pages/create.html?template=birthday" class="template-action">
+                                Create →
+                            </a>
+                        </div>
+
+                    </article>
+
+
+                    <article class="template-card">
+
+                        <div class="template-image apology-bg">
+                            <div class="template-card-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" focusable="false">
+                                    <path d="M20.8 8.7c0 5.2-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.7A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.5Z"></path>
+                                    <path d="m13 7-2 4 3 1-3 5"></path>
+                                </svg>
+                            </div>
+                            <h3>I'm Sorry</h3>
+                            <p>From my heart</p>
+                        </div>
+
+                        <div class="template-info">
+                            <div>
+                                <h3>Heartfelt Apology</h3>
+                                <p>Apology</p>
+                            </div>
+
+                            <a href="pages/create.html?template=apology" class="template-action">
+                                Create →
+                            </a>
+                        </div>
+
+                    </article>
+
+
+                    <article class="template-card">
+
+                        <div class="template-image friendship-bg">
+                            <div class="template-card-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" focusable="false">
+                                    <circle cx="9" cy="8" r="3"></circle>
+                                    <path d="M3.5 20v-1.5a5.5 5.5 0 0 1 11 0V20zM16 5.2a3 3 0 0 1 0 5.6m1 3.2a5.5 5.5 0 0 1 3.5 5.1V20h-3"></path>
+                                </svg>
+                            </div>
+                            <h3>Best Friends</h3>
+                            <p>Forever connected</p>
+                        </div>
+
+                        <div class="template-info">
+                            <div>
+                                <h3>Dear Bestie</h3>
+                                <p>Friendship</p>
+                            </div>
+
+                            <a href="pages/create.html?template=friendship" class="template-action">
+                                Create →
+                            </a>
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <div class="center-button">
+                    <a href="pages/templates.html" class="btn btn-secondary">
+                        Explore All Templates →
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HOW IT WORKS -->
+        <section class="how-section section-padding" id="how-it-works">
+
+            <div class="container">
+
+                <div class="section-heading center">
+                    <span class="hero-label">Simple and beautiful</span>
+
+                    <h2 class="section-title">
+                        Three steps. One special moment.
+                    </h2>
+
+                    <p class="section-description">
+                        Creating something meaningful has never
+                        been this easy.
+                    </p>
+                </div>
+
+                <div class="steps-grid">
+
+                    <div class="step-card">
+                        <div class="step-number">01</div>
+                        <div class="step-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <path d="M12 3a9 9 0 1 0 0 18h1.1a2 2 0 0 0 1.4-3.4 2 2 0 0 1 1.4-3.4H18a3 3 0 0 0 3-3c0-4.1-4-8.2-9-8.2Z"></path>
+                                <circle cx="7.5" cy="10" r=".8"></circle>
+                                <circle cx="11" cy="6.8" r=".8"></circle>
+                                <circle cx="16" cy="8" r=".8"></circle>
+                            </svg>
+                        </div>
+
+                        <h3>Choose a design</h3>
+
+                        <p>
+                            Find a beautiful template that matches
+                            your occasion.
+                        </p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">02</div>
+                        <div class="step-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"></path>
+                                <path d="m19 14 .9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14ZM5 15l.7 1.3L7 17l-1.3.7L5 19l-.7-1.3L3 17l1.3-.7L5 15Z"></path>
+                            </svg>
+                        </div>
+
+                        <h3>Make it yours</h3>
+
+                        <p>
+                            Add names, pictures, personal messages
+                            and special touches.
+                        </p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">03</div>
+                        <div class="step-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <circle cx="18" cy="5" r="3"></circle>
+                                <circle cx="6" cy="12" r="3"></circle>
+                                <circle cx="18" cy="19" r="3"></circle>
+                                <path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"></path>
+                            </svg>
+                        </div>
+
+                        <h3>Share the magic</h3>
+
+                        <p>
+                            Publish your creation and share its
+                            unique link with someone special.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FINAL CALL TO ACTION -->
+        <section class="cta-section section-padding">
+
+            <div class="container">
+
+                <div class="cta-content">
+
+                    <span class="cta-heart" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false">
+                            <path d="M20.8 8.7c0 5.2-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.7A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.5Z"></path>
+                            <path d="M19 2v3m-1.5-1.5h3M5 3v2m-1-1h2"></path>
+                        </svg>
+                    </span>
+
+                    <h2>
+                        Someone deserves a special surprise.
+                    </h2>
+
+                    <p>
+                        Don't wait for a special occasion.
+                        Create a beautiful moment today.
+                    </p>
+
+                    <a href="pages/create.html" class="btn btn-primary">
+                        Create Something Special ♥
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">♥</span>
+                    Love SMS<span>.</span>
+                </a>
+
+                <p>
+                    Making every moment a little more special.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#occasions">Occasions</a>
+                <a href="#templates">Templates</a>
+                <a href="pages/privacy.html">Privacy</a>
+                <a href="pages/login.html" data-auth-link data-home-auth-link
+                    data-login-href="pages/login.html" data-signup-href="pages/signup.html"
+                    data-dashboard-href="pages/dashboard.html">
+                    Login
+                </a>
+            </div>
+
+            <div class="footer-bottom">
+                <p>
+                    © 2026 Love SMS. All rights reserved.
+                </p>
+
+                <p>Made with ♥ by DCY.</p>
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>
