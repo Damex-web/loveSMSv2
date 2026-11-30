@@ -61,6 +61,7 @@ love-sms/
 │   ├── auth.css
 │   ├── editor.css
 │   ├── messages.css
+│   ├── privacy.css
 │   ├── responsive.css
 │   ├── style.css
 │   └── view.css
