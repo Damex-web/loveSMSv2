@@ -53,9 +53,15 @@ Whether it's a birthday, anniversary, apology, friendship message, celebration, 
 love-sms/
 │
 ├── assets/
-│   ├── images/
+│   ├── audio/
 │   ├── icons/
-│   └── audio/
+│   │   ├── apple-touch-icon.png
+│   │   ├── favicon-32x32.png
+│   │   ├── favicon.svg
+│   │   ├── pwa-192x192.png
+│   │   └── pwa-512x512.png
+│   └── images/
+│       └── lovesms-social-banner.png
 │
 ├── css/
 │   ├── auth.css
@@ -89,6 +95,10 @@ love-sms/
 │   ├── privacy.html
 │   └── view.html
 │
+├── tests/
+│   ├── messages.test.cjs
+│   └── template-data.test.cjs
+│
 ├── netlify/
 │   └── functions/
 │       ├── cleanup-draft-media.js
@@ -111,8 +121,6 @@ love-sms/
 ├── netlify.toml
 ├── robots.txt
 ├── sitemap.xml
-├── tests/
-│   └── template-data.test.cjs
 └── README.md
 ```
 
@@ -208,6 +216,7 @@ Create something special. Personalize your message. Share love.
 Frontend Developer | Web Designer
 
 - GitHub: https://github.com/Damex-web
+- Portfolio: https://dcyportfolio.netlify.app
 - LinkedIn: https://www.linkedin.com/in/dc-y-1930b4281/
 
 ---

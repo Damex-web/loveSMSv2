@@ -14,6 +14,25 @@
   gap: 26px;
 }
 
+.privacy-nav [data-auth-link],
+.privacy-page .footer-links [data-auth-link] {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.privacy-nav .profile-icon,
+.privacy-page .footer-links .profile-icon {
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .privacy-nav > a:not(.btn) {
   color: var(--text-muted);
   font-size: 0.92rem;
@@ -249,8 +268,29 @@
   color: #fff;
 }
 
-.privacy-contact > span {
-  font-size: 2rem;
+.privacy-contact-icon {
+  display: grid;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+}
+
+.privacy-contact-icon svg {
+  width: 40px;
+  height: 40px;
+}
+
+.privacy-mail-outline {
+  fill: none;
+  stroke: var(--privacy-pink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.privacy-mail-heart {
+  fill: var(--privacy-pink);
 }
 
 .privacy-contact > div {
