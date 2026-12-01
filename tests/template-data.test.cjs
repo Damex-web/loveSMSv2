@@ -40,11 +40,11 @@ test("each template category has three templates", function () {
   ];
 
   categories.forEach(function (category) {
-    const categoryTemplates = context.window.loveTemplates.filter(function (
-      template,
-    ) {
-      return template.category === category;
-    });
+    const categoryTemplates = context.window.loveTemplates.filter(
+      function (template) {
+        return template.category === category;
+      },
+    );
 
     assert.equal(categoryTemplates.length, 3);
   });

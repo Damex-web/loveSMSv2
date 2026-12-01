@@ -59,7 +59,9 @@ exports.handler = async function (event) {
       });
     }
 
-    var decodedToken = await getAuth().verifyIdToken(authorization.substring(7));
+    var decodedToken = await getAuth().verifyIdToken(
+      authorization.substring(7),
+    );
     var snapshot = await getFirestore()
       .collection("published")
       .where("ownerUid", "==", decodedToken.uid)

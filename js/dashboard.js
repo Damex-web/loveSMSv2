@@ -103,7 +103,11 @@ function createPublishedAction(label, className, iconPath) {
 }
 
 function getPublishedMessageUrl(shareId) {
-  return window.location.origin + "/pages/view.html?id=" + encodeURIComponent(shareId);
+  return (
+    window.location.origin +
+    "/pages/view.html?id=" +
+    encodeURIComponent(shareId)
+  );
 }
 
 function getPublishedMediaUrl(path, ownerUid, shareId) {
@@ -118,8 +122,8 @@ function getPublishedMediaUrl(path, ownerUid, shareId) {
     return null;
   }
 
-  return supabase.storage.from("love-sms-published").getPublicUrl(path)
-    .data.publicUrl;
+  return supabase.storage.from("love-sms-published").getPublicUrl(path).data
+    .publicUrl;
 }
 
 async function copyTextToClipboard(text) {
@@ -179,7 +183,9 @@ function createPublishedCard(published, user) {
 
   var meta = document.createElement("p");
   meta.className = "published-card-meta";
-  var publishedDate = getTimestampDate(published.publishedAt || published.createdAt);
+  var publishedDate = getTimestampDate(
+    published.publishedAt || published.createdAt,
+  );
   meta.textContent =
     getCategoryName(published.category) +
     " · Published: " +
@@ -244,7 +250,10 @@ function createPublishedCard(published, user) {
       showTimedNotification("Link copied to clipboard.", "success");
     } catch (error) {
       console.error("Copy published link error:", error);
-      showTimedNotification("Unable to copy the link. Please try again.", "error");
+      showTimedNotification(
+        "Unable to copy the link. Please try again.",
+        "error",
+      );
     } finally {
       copyButton.disabled = false;
     }
@@ -264,16 +273,18 @@ function createPublishedCard(published, user) {
       shareUrl;
 
     if (navigator.share) {
-      navigator.share({
-        title: published.title || "A special message",
-        text: shareText,
-        url: shareUrl,
-      }).catch(function (error) {
-        if (error.name !== "AbortError") {
-          console.error("Share published message error:", error);
-          showTimedNotification("Unable to share this message.", "error");
-        }
-      });
+      navigator
+        .share({
+          title: published.title || "A special message",
+          text: shareText,
+          url: shareUrl,
+        })
+        .catch(function (error) {
+          if (error.name !== "AbortError") {
+            console.error("Share published message error:", error);
+            showTimedNotification("Unable to share this message.", "error");
+          }
+        });
       return;
     }
 
@@ -330,11 +341,16 @@ function createPublishedCard(published, user) {
       }
 
       if (!response.ok || !result.success) {
-        throw new Error(result.message || "Unable to delete published message.");
+        throw new Error(
+          result.message || "Unable to delete published message.",
+        );
       }
 
       removePublishedCard(card);
-      showTimedNotification("Published message deleted successfully.", "success");
+      showTimedNotification(
+        "Published message deleted successfully.",
+        "success",
+      );
     } catch (error) {
       if (outcomeUnknown) {
         try {
@@ -348,7 +364,10 @@ function createPublishedCard(published, user) {
             return;
           }
         } catch (verificationError) {
-          console.error("Unable to verify published message deletion:", verificationError);
+          console.error(
+            "Unable to verify published message deletion:",
+            verificationError,
+          );
         }
       }
 
@@ -395,7 +414,8 @@ function loadPublishedCreations(user) {
   clearTimedMessage(publishedError);
   isLoadingPublished = true;
 
-  user.getIdToken()
+  user
+    .getIdToken()
     .then(function (idToken) {
       return fetch("/.netlify/functions/list-published", {
         headers: {
@@ -409,7 +429,9 @@ function loadPublishedCreations(user) {
       try {
         result = await response.json();
       } catch (error) {
-        throw new Error("Published messages service returned an invalid response.");
+        throw new Error(
+          "Published messages service returned an invalid response.",
+        );
       }
 
       if (
@@ -475,16 +497,17 @@ function loadCreations(user) {
         return;
       }
 
-      var creationDocuments = snapshot.docs.slice().sort(function (
-        firstDocument,
-        secondDocument,
-      ) {
-        var firstDate = getTimestampDate(firstDocument.data().updatedAt);
-        var secondDate = getTimestampDate(secondDocument.data().updatedAt);
+      var creationDocuments = snapshot.docs
+        .slice()
+        .sort(function (firstDocument, secondDocument) {
+          var firstDate = getTimestampDate(firstDocument.data().updatedAt);
+          var secondDate = getTimestampDate(secondDocument.data().updatedAt);
 
-        return (secondDate ? secondDate.getTime() : 0) -
-          (firstDate ? firstDate.getTime() : 0);
-      });
+          return (
+            (secondDate ? secondDate.getTime() : 0) -
+            (firstDate ? firstDate.getTime() : 0)
+          );
+        });
 
       creationDocuments.forEach(function (documentSnapshot) {
         var creation = documentSnapshot.data();

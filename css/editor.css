@@ -39,7 +39,9 @@
 }
 
 #copyShareLink {
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 #copyShareLink.is-copied {
@@ -280,7 +282,9 @@
   border: 1px solid rgba(255, 255, 255, 0.75);
   border-radius: 22px;
   background: rgba(255, 255, 255, 0.72);
-  box-shadow: 0 8px 18px rgba(36, 21, 45, 0.1), inset 0 1px 0 #FFFFFF;
+  box-shadow:
+    0 8px 18px rgba(36, 21, 45, 0.1),
+    inset 0 1px 0 #ffffff;
 }
 
 .preview-decoration svg {
@@ -371,18 +375,54 @@
   color: #49356f;
 }
 
-.live-preview-card.love-whisper-bg { background: linear-gradient(145deg, #eee7ff, #f8f2ff); color: #49356f; }
-.live-preview-card.love-golden-bg { background: linear-gradient(145deg, #fff1c9, #ffe7d6); color: #70521b; }
-.live-preview-card.birthday-surprise-bg { background: linear-gradient(145deg, #ffe5ec, #fff1f4); color: #6e2941; }
-.live-preview-card.birthday-midnight-bg { background: linear-gradient(145deg, #24152d, #4a3158); color: #ffffff; }
-.live-preview-card.apology-heartfelt-bg { background: linear-gradient(145deg, #eee7ff, #f8f2ff); color: #49356f; }
-.live-preview-card.apology-forgive-bg { background: linear-gradient(145deg, #fff1f4, #f9dfe6); color: #713c56; }
-.live-preview-card.apology-peace-bg { background: linear-gradient(145deg, #24152d, #4a3158); color: #ffffff; }
-.live-preview-card.friendship-memories-bg { background: linear-gradient(145deg, #fff1c9, #ffe2ae); color: #70521b; }
-.live-preview-card.friendship-thank-you-bg { background: linear-gradient(145deg, #e9f8ef, #f7e8ff); color: #367858; }
-.live-preview-card.anniversary-journey-bg { background: linear-gradient(145deg, #fff1c9, #ffe7d6); color: #70521b; }
-.live-preview-card.anniversary-eternal-bg { background: linear-gradient(145deg, #24152d, #4a3158); color: #ffffff; }
-.celebration-new-beginning-bg { background: linear-gradient(145deg, #fff1c9, #ffe7d6); color: #70521b; }
+.live-preview-card.love-whisper-bg {
+  background: linear-gradient(145deg, #eee7ff, #f8f2ff);
+  color: #49356f;
+}
+.live-preview-card.love-golden-bg {
+  background: linear-gradient(145deg, #fff1c9, #ffe7d6);
+  color: #70521b;
+}
+.live-preview-card.birthday-surprise-bg {
+  background: linear-gradient(145deg, #ffe5ec, #fff1f4);
+  color: #6e2941;
+}
+.live-preview-card.birthday-midnight-bg {
+  background: linear-gradient(145deg, #24152d, #4a3158);
+  color: #ffffff;
+}
+.live-preview-card.apology-heartfelt-bg {
+  background: linear-gradient(145deg, #eee7ff, #f8f2ff);
+  color: #49356f;
+}
+.live-preview-card.apology-forgive-bg {
+  background: linear-gradient(145deg, #fff1f4, #f9dfe6);
+  color: #713c56;
+}
+.live-preview-card.apology-peace-bg {
+  background: linear-gradient(145deg, #24152d, #4a3158);
+  color: #ffffff;
+}
+.live-preview-card.friendship-memories-bg {
+  background: linear-gradient(145deg, #fff1c9, #ffe2ae);
+  color: #70521b;
+}
+.live-preview-card.friendship-thank-you-bg {
+  background: linear-gradient(145deg, #e9f8ef, #f7e8ff);
+  color: #367858;
+}
+.live-preview-card.anniversary-journey-bg {
+  background: linear-gradient(145deg, #fff1c9, #ffe7d6);
+  color: #70521b;
+}
+.live-preview-card.anniversary-eternal-bg {
+  background: linear-gradient(145deg, #24152d, #4a3158);
+  color: #ffffff;
+}
+.celebration-new-beginning-bg {
+  background: linear-gradient(145deg, #fff1c9, #ffe7d6);
+  color: #70521b;
+}
 
 .preview-note {
   text-align: center;
@@ -476,7 +516,9 @@
   border-radius: 16px;
   background: linear-gradient(145deg, #fff, #ffe8ef);
   color: #b84b73;
-  box-shadow: 0 6px 15px rgba(36, 21, 45, 0.09), inset 0 1px 0 #fff;
+  box-shadow:
+    0 6px 15px rgba(36, 21, 45, 0.09),
+    inset 0 1px 0 #fff;
 }
 
 .upload-icon svg {
@@ -741,271 +783,275 @@
   }
 }
 
-
-
-
 /* =================================
    PUBLISH & SHARE SECTION
 ================================= */
 
 .publish-result {
-    margin-top: 25px;
-    padding: 25px;
-    background: #FFF8F5;
-    border: 1px solid #F3DCE4;
-    border-radius: 16px;
-    box-shadow: 0 8px 25px rgba(36, 21, 45, 0.06);
-    animation: publishAppear 0.4s ease;
+  margin-top: 25px;
+  padding: 25px;
+  background: #fff8f5;
+  border: 1px solid #f3dce4;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(36, 21, 45, 0.06);
+  animation: publishAppear 0.4s ease;
 }
 
 .publish-result h3 {
-    color: #24152D;
-    font-family: 'Playfair Display', serif;
-    font-size: 23px;
-    margin-bottom: 8px;
+  color: #24152d;
+  font-family: "Playfair Display", serif;
+  font-size: 23px;
+  margin-bottom: 8px;
 }
 
 .publish-result p {
-    color: #766B79;
-    font-size: 14px;
-    line-height: 1.6;
-    margin-bottom: 18px;
+  color: #766b79;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 18px;
 }
 
 .publish-result input {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid #E8D5DE;
-    border-radius: 9px;
-    background: #FFFFFF;
-    color: #24152D;
-    font-size: 13px;
-    outline: none;
-    margin-bottom: 12px;
-    transition: border 0.3s ease, box-shadow 0.3s ease;
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #e8d5de;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #24152d;
+  font-size: 13px;
+  outline: none;
+  margin-bottom: 12px;
+  transition:
+    border 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .publish-result input:focus {
-    border-color: #EC5E84;
-    box-shadow: 0 0 0 3px rgba(236, 94, 132, 0.12);
+  border-color: #ec5e84;
+  box-shadow: 0 0 0 3px rgba(236, 94, 132, 0.12);
 }
 
 .publish-result button {
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 9px;
-    background: #EC5E84;
-    color: #FFFFFF;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.3s ease, transform 0.2s ease;
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  background: #ec5e84;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    transform 0.2s ease;
 }
 
 .publish-result button:hover {
-    background: #D94B73;
-    transform: translateY(-2px);
+  background: #d94b73;
+  transform: translateY(-2px);
 }
 
 .publish-result a {
-    display: block;
-    text-align: center;
-    margin-top: 16px;
-    color: #EC5E84;
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: color 0.3s ease;
+  display: block;
+  text-align: center;
+  margin-top: 16px;
+  color: #ec5e84;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s ease;
 }
 
 .publish-result a:hover {
-    color: #24152D;
-    text-decoration: underline;
+  color: #24152d;
+  text-decoration: underline;
 }
 
 @keyframes publishAppear {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
 
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Mobile styling */
 @media (max-width: 600px) {
-    .publish-result {
-        padding: 18px;
-    }
+  .publish-result {
+    padding: 18px;
+  }
 
-    .publish-result h3 {
-        font-size: 20px;
-    }
+  .publish-result h3 {
+    font-size: 20px;
+  }
 
-    .publish-result input {
-        font-size: 12px;
-    }
+  .publish-result input {
+    font-size: 12px;
+  }
 }
-
 
 /* PUBLISH SUCCESS POPUP */
 
 .publish-modal[hidden] {
-    display: none;
+  display: none;
 }
 
 .publish-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    background: rgba(20, 10, 25, 0.72);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    backdrop-filter: blur(5px);
-    animation: modalFade 0.3s ease;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(20, 10, 25, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(5px);
+  animation: modalFade 0.3s ease;
 }
 
 .publish-popup {
-    position: relative;
-    width: 100%;
-    max-width: 430px;
-    padding: 35px 25px;
-    background: #FFF8F5;
-    border-radius: 20px;
-    text-align: center;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
-    animation: popupAppear 0.35s ease;
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  padding: 35px 25px;
+  background: #fff8f5;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  animation: popupAppear 0.35s ease;
 }
 
 .close-popup {
-    position: absolute;
-    top: 12px;
-    right: 16px;
-    border: none;
-    background: transparent;
-    color: #766B79;
-    font-size: 28px;
-    cursor: pointer;
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  border: none;
+  background: transparent;
+  color: #766b79;
+  font-size: 28px;
+  cursor: pointer;
 }
 
 .publish-icon {
-    width: 65px;
-    height: 65px;
-    margin: 0 auto 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #FFE1E9;
-    border-radius: 50%;
-    font-size: 30px;
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffe1e9;
+  border-radius: 50%;
+  font-size: 30px;
 }
 
 .publish-popup h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 25px;
-    color: #24152D;
-    margin-bottom: 10px;
+  font-family: "Playfair Display", serif;
+  font-size: 25px;
+  color: #24152d;
+  margin-bottom: 10px;
 }
 
 .publish-popup p {
-    color: #766B79;
-    font-size: 14px;
-    line-height: 1.6;
-    margin-bottom: 22px;
+  color: #766b79;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 22px;
 }
 
 .publish-popup label {
-    display: block;
-    text-align: left;
-    font-size: 13px;
-    font-weight: 600;
-    color: #24152D;
-    margin-bottom: 8px;
+  display: block;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: #24152d;
+  margin-bottom: 8px;
 }
 
 .publish-popup input {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #E8D5DE;
-    border-radius: 9px;
-    background: white;
-    color: #24152D;
-    font-size: 12px;
-    margin-bottom: 13px;
-    outline: none;
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #e8d5de;
+  border-radius: 9px;
+  background: white;
+  color: #24152d;
+  font-size: 12px;
+  margin-bottom: 13px;
+  outline: none;
 }
 
 .publish-popup button.btn {
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 9px;
-    background: #EC5E84;
-    color: white;
-    font-weight: 600;
-    cursor: pointer;
-    margin-bottom: 10px;
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  background: #ec5e84;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 10px;
 }
 
 .whatsapp-button {
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 9px;
-    background: #25D366;
-    color: white;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    margin-bottom: 15px;
-    transition: background 0.3s ease;
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  background: #25d366;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 15px;
+  transition: background 0.3s ease;
 }
 
 .whatsapp-button:hover {
-    background: #1DA851;
+  background: #1da851;
 }
 
 .publish-popup a {
-    display: block;
-    color: #EC5E84;
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
-    margin-top: 8px;
+  display: block;
+  color: #ec5e84;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  margin-top: 8px;
 }
 
 .publish-popup a:hover {
-    text-decoration: underline;
+  text-decoration: underline;
 }
 
 @keyframes modalFade {
-    from { opacity: 0; }
-    to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes popupAppear {
-    from {
-        opacity: 0;
-        transform: translateY(20px) scale(0.96);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 @media (max-width: 480px) {
-    .publish-popup {
-        padding: 30px 20px;
-    }
+  .publish-popup {
+    padding: 30px 20px;
+  }
 
-    .publish-popup h3 {
-        font-size: 22px;
-    }
+  .publish-popup h3 {
+    font-size: 22px;
+  }
 }

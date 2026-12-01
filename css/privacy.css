@@ -48,7 +48,11 @@
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 82% 18%, rgba(255, 120, 155, 0.17), transparent 28%),
+    radial-gradient(
+      ellipse at 82% 18%,
+      rgba(255, 120, 155, 0.17),
+      transparent 28%
+    ),
     linear-gradient(125deg, #fff8f5 5%, #fff0f3 54%, #eee7ff 100%);
 }
 
@@ -226,10 +230,22 @@
   font-weight: 800;
 }
 
-.privacy-icon-pink { background: #fff0f4; color: #c84d75; }
-.privacy-icon-purple { background: #f0ebff; color: #7757bb; }
-.privacy-icon-gold { background: #fff5dc; color: #a77a1c; }
-.privacy-icon-rose { background: #ffe8ec; color: #b94a70; }
+.privacy-icon-pink {
+  background: #fff0f4;
+  color: #c84d75;
+}
+.privacy-icon-purple {
+  background: #f0ebff;
+  color: #7757bb;
+}
+.privacy-icon-gold {
+  background: #fff5dc;
+  color: #a77a1c;
+}
+.privacy-icon-rose {
+  background: #ffe8ec;
+  color: #b94a70;
+}
 
 .privacy-card h2,
 .privacy-contact h2 {

@@ -1,4 +1,3 @@
-
 import { db } from "./firebase.js";
 import { supabase } from "./supabase.js";
 

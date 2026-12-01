@@ -2,10 +2,7 @@
 
 import { auth } from "./firebase.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import {
-  hasDeviceAccount,
-  rememberDeviceAccount,
-} from "./device-account.js";
+import { hasDeviceAccount, rememberDeviceAccount } from "./device-account.js";
 
 const siteHeader = document.querySelector(
   ".navbar, .auth-header, .editor-header, .dashboard-header",

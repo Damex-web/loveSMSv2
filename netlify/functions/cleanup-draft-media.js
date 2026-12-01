@@ -58,7 +58,9 @@ exports.handler = async function (event) {
       });
     }
 
-    var decodedToken = await getAuth().verifyIdToken(authorization.substring(7));
+    var decodedToken = await getAuth().verifyIdToken(
+      authorization.substring(7),
+    );
     var userUid = decodedToken.uid;
     var body;
 
@@ -128,12 +130,10 @@ exports.handler = async function (event) {
     var offset = 0;
 
     while (true) {
-      var listResult = await supabase.storage
-        .from(DRAFT_BUCKET)
-        .list(prefix, {
-          limit: PAGE_SIZE,
-          offset: offset,
-        });
+      var listResult = await supabase.storage.from(DRAFT_BUCKET).list(prefix, {
+        limit: PAGE_SIZE,
+        offset: offset,
+      });
 
       if (listResult.error) {
         throw listResult.error;
@@ -142,7 +142,11 @@ exports.handler = async function (event) {
       var files = listResult.data || [];
 
       files.forEach(function (file) {
-        if (!file.id || typeof file.name !== "string" || file.name.includes("/")) {
+        if (
+          !file.id ||
+          typeof file.name !== "string" ||
+          file.name.includes("/")
+        ) {
           return;
         }
 

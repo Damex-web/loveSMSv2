@@ -14,7 +14,7 @@ import {
   doc,
   updateDoc,
   getDoc,
-  deleteField
+  deleteField,
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
@@ -33,8 +33,8 @@ window.loveSmsCurrentCreationId = currentCreationId;
 window.isLoveSmsDraftSaved = function () {
   return Boolean(
     currentCreationId &&
-      lastSavedDraftSignature &&
-      lastSavedDraftSignature === getCurrentDraftSignature(),
+    lastSavedDraftSignature &&
+    lastSavedDraftSignature === getCurrentDraftSignature(),
   );
 };
 
@@ -242,7 +242,6 @@ resetButton.addEventListener("click", async function () {
   }
 });
 
-
 // Display the selected image
 function displaySelectedImage(file) {
   clearMediaMessage(imageError);
@@ -272,7 +271,7 @@ function displaySelectedImage(file) {
     imageUpload.value = "";
     return;
   }
-  
+
   selectedImageFile = file;
   removeSavedImage = false;
 
@@ -341,7 +340,12 @@ removeImageButton.addEventListener("click", async function () {
   if (savedImagePath) {
     removeImageButton.disabled = true;
     clearMediaMessage(imageError);
-    showTimedNotification("Removing image...", "info", undefined, "image-removal");
+    showTimedNotification(
+      "Removing image...",
+      "info",
+      undefined,
+      "image-removal",
+    );
 
     try {
       await deleteMediaFromServer(savedImagePath);
@@ -357,7 +361,6 @@ removeImageButton.addEventListener("click", async function () {
         undefined,
         "image-removal",
       );
-
     } catch (error) {
       console.error("Image deletion error:", error);
 
@@ -367,7 +370,6 @@ removeImageButton.addEventListener("click", async function () {
         undefined,
         "image-removal",
       );
-
     } finally {
       removeImageButton.disabled = false;
     }
@@ -378,7 +380,6 @@ removeImageButton.addEventListener("click", async function () {
   clearSelectedImage();
   removeSavedImage = false;
 });
-
 
 // Display selected audio
 function displaySelectedAudio(file) {
@@ -465,7 +466,6 @@ function clearSelectedAudio() {
   }
 }
 
-
 // Audio removal button
 removeAudioButton.addEventListener("click", async function () {
   // If this is a newly selected audio file, cancel that selection
@@ -514,7 +514,6 @@ removeAudioButton.addEventListener("click", async function () {
         undefined,
         "audio-removal",
       );
-
     } catch (error) {
       console.error("Audio deletion error:", error);
 
@@ -524,7 +523,6 @@ removeAudioButton.addEventListener("click", async function () {
         undefined,
         "audio-removal",
       );
-
     } finally {
       removeAudioButton.disabled = false;
     }
@@ -535,7 +533,6 @@ removeAudioButton.addEventListener("click", async function () {
   clearSelectedAudio();
   removeSavedAudio = false;
 });
-
 
 // Background customization
 function changeBackground(backgroundName) {
@@ -634,7 +631,6 @@ onAuthStateChanged(auth, function (user) {
     });
 });
 
-
 // ======================================
 // SUPABASE MEDIA UPLOAD SYSTEM
 // ======================================
@@ -653,15 +649,15 @@ async function uploadMediaFile(file, mediaType) {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "Authorization": "Bearer " + idToken
+      Authorization: "Bearer " + idToken,
     },
     body: JSON.stringify({
       creationId: currentCreationId,
       fileName: file.name,
       contentType: file.type,
       fileSize: file.size,
-      mediaType: mediaType
-    })
+      mediaType: mediaType,
+    }),
   });
 
   var result = await response.json();
@@ -673,15 +669,10 @@ async function uploadMediaFile(file, mediaType) {
   // Upload directly to the private Supabase bucket
   var uploadResult = await supabase.storage
     .from(result.bucket)
-    .uploadToSignedUrl(
-      result.path,
-      result.token,
-      file,
-      {
-        contentType: file.type,
-        upsert: false
-      }
-    );
+    .uploadToSignedUrl(result.path, result.token, file, {
+      contentType: file.type,
+      upsert: false,
+    });
 
   if (uploadResult.error) {
     throw uploadResult.error;
@@ -689,7 +680,6 @@ async function uploadMediaFile(file, mediaType) {
 
   return result.path;
 }
-
 
 // Get a temporary URL for an existing private media file
 async function getPrivateMediaURL(filePath) {
@@ -705,12 +695,12 @@ async function getPrivateMediaURL(filePath) {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "Authorization": "Bearer " + idToken
+      Authorization: "Bearer " + idToken,
     },
     body: JSON.stringify({
       creationId: currentCreationId,
-      filePath: filePath
-    })
+      filePath: filePath,
+    }),
   });
 
   var result = await response.json();
@@ -721,7 +711,6 @@ async function getPrivateMediaURL(filePath) {
 
   return result.url;
 }
-
 
 // Upload newly selected media files
 async function uploadSelectedMedia() {
@@ -777,16 +766,18 @@ async function cleanupReplacedMedia() {
   try {
     result = await response.json();
   } catch (error) {
-    throw new Error("Unable to remove replaced media. Please save again to retry.");
+    throw new Error(
+      "Unable to remove replaced media. Please save again to retry.",
+    );
   }
 
   if (!response.ok || !result.success) {
     throw new Error(
-      result.message || "Unable to remove replaced media. Please save again to retry.",
+      result.message ||
+        "Unable to remove replaced media. Please save again to retry.",
     );
   }
 }
-
 
 // Restore private media when opening a saved draft
 async function loadPrivateMedia(filePath, mediaType) {
@@ -804,7 +795,6 @@ async function loadPrivateMedia(filePath, mediaType) {
       audioPreviewContainer.hidden = false;
       removeAudioButton.hidden = false;
     }
-
   } catch (error) {
     console.error("Load private media error:", error);
 
@@ -826,7 +816,6 @@ async function loadPrivateMedia(filePath, mediaType) {
   }
 }
 
-
 // Delete an uploaded file from Supabase
 async function deleteMediaFromServer(filePath) {
   var user = auth.currentUser;
@@ -841,12 +830,12 @@ async function deleteMediaFromServer(filePath) {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "Authorization": "Bearer " + idToken
+      Authorization: "Bearer " + idToken,
     },
     body: JSON.stringify({
       creationId: currentCreationId,
-      filePath: filePath
-    })
+      filePath: filePath,
+    }),
   });
 
   var result = await response.json();
@@ -857,8 +846,6 @@ async function deleteMediaFromServer(filePath) {
 
   return true;
 }
-
-
 
 // ======================================
 // FIRESTORE SAVE DRAFT SYSTEM
@@ -941,10 +928,11 @@ function showSaveMessage(message, type, onExpire) {
 }
 
 function resetSaveDraftButton() {
-  saveDraftButton.textContent = currentCreationId ? "Save Changes" : "Save Draft";
+  saveDraftButton.textContent = currentCreationId
+    ? "Save Changes"
+    : "Save Draft";
   saveDraftButton.classList.remove("is-success");
 }
-
 
 // Save creation and upload media
 saveDraftButton.addEventListener("click", async function () {
@@ -953,10 +941,7 @@ saveDraftButton.addEventListener("click", async function () {
   var user = auth.currentUser;
 
   if (!user) {
-    showSaveMessage(
-      "Please log in to save your creation.",
-      "error"
-    );
+    showSaveMessage("Please log in to save your creation.", "error");
 
     return;
   }
@@ -978,7 +963,7 @@ saveDraftButton.addEventListener("click", async function () {
       draftRef = doc(db, "creations", currentCreationId);
 
       var updateData = Object.assign({}, creationData, {
-        updatedAt: serverTimestamp()
+        updatedAt: serverTimestamp(),
       });
 
       // Keep existing image unless removed
@@ -998,7 +983,6 @@ saveDraftButton.addEventListener("click", async function () {
       }
 
       await updateDoc(draftRef, updateData);
-
     } else {
       // Create a new draft first
       var newDraft = await addDoc(
@@ -1006,8 +990,8 @@ saveDraftButton.addEventListener("click", async function () {
         Object.assign({}, creationData, {
           ownerUid: user.uid,
           createdAt: serverTimestamp(),
-          updatedAt: serverTimestamp()
-        })
+          updatedAt: serverTimestamp(),
+        }),
       );
 
       currentCreationId = newDraft.id;
@@ -1040,20 +1024,18 @@ saveDraftButton.addEventListener("click", async function () {
     showSaveMessage(
       "Your creation and media have been saved successfully! ❤️",
       "success",
-      resetSaveDraftButton
+      resetSaveDraftButton,
     );
     saveDraftButton.textContent = "Saved";
     saveDraftButton.classList.add("is-success");
     saveSucceeded = true;
-
   } catch (error) {
     console.error("Save creation error:", error);
 
     showSaveMessage(
       "Your draft may be saved, but a media upload failed. Please try again.",
-      "error"
+      "error",
     );
-
   } finally {
     if (!saveSucceeded) {
       resetSaveDraftButton();
@@ -1061,7 +1043,6 @@ saveDraftButton.addEventListener("click", async function () {
     saveDraftButton.disabled = false;
   }
 });
-
 
 // ======================================
 // LOAD SAVED CREATION

@@ -80,7 +80,9 @@ exports.handler = async function (event) {
       });
     }
 
-    var decodedToken = await getAuth().verifyIdToken(authorization.substring(7));
+    var decodedToken = await getAuth().verifyIdToken(
+      authorization.substring(7),
+    );
     var userUid = decodedToken.uid;
     var body;
 
@@ -179,7 +181,11 @@ exports.handler = async function (event) {
 
         var files = listResult.data || [];
         files.forEach(function (file) {
-          if (file.id && typeof file.name === "string" && !file.name.includes("/")) {
+          if (
+            file.id &&
+            typeof file.name === "string" &&
+            !file.name.includes("/")
+          ) {
             mediaPaths.push(prefix + "/" + file.name);
           }
         });

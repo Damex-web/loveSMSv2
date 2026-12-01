@@ -78,7 +78,9 @@ exports.handler = async function (event) {
       });
     }
 
-    var decodedToken = await getAuth().verifyIdToken(authorization.substring(7));
+    var decodedToken = await getAuth().verifyIdToken(
+      authorization.substring(7),
+    );
     var userUid = decodedToken.uid;
     var body;
 
@@ -179,7 +181,11 @@ exports.handler = async function (event) {
 
         var listedFiles = listResult.data || [];
         listedFiles.forEach(function (file) {
-          if (file.id && typeof file.name === "string" && !file.name.includes("/")) {
+          if (
+            file.id &&
+            typeof file.name === "string" &&
+            !file.name.includes("/")
+          ) {
             mediaPaths.push(mediaPrefix + "/" + file.name);
           }
         });
@@ -245,13 +251,11 @@ exports.handler = async function (event) {
 
       if (mediaBackups.length > 0) {
         try {
-          var cleanupResult = await supabase.storage
-            .from(DRAFT_BUCKET)
-            .remove(
-              mediaBackups.map(function (backup) {
-                return backup.backupPath;
-              }),
-            );
+          var cleanupResult = await supabase.storage.from(DRAFT_BUCKET).remove(
+            mediaBackups.map(function (backup) {
+              return backup.backupPath;
+            }),
+          );
 
           if (cleanupResult.error) {
             console.error(
@@ -277,7 +281,10 @@ exports.handler = async function (event) {
           var restorationErrors = await restoreMedia(supabase, mediaBackups);
 
           if (restorationErrors.length > 0) {
-            console.error("Unable to restore all creation media:", restorationErrors);
+            console.error(
+              "Unable to restore all creation media:",
+              restorationErrors,
+            );
           }
         } catch (restorationError) {
           console.error("Unable to restore creation media:", restorationError);

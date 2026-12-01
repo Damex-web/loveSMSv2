@@ -165,7 +165,10 @@ export function showTimedNotification(message, type, onExpire, key) {
 
   notification.append(messageText, dismissButton);
   notification.setAttribute("role", type === "error" ? "alert" : "status");
-  notification.setAttribute("aria-live", type === "error" ? "assertive" : "polite");
+  notification.setAttribute(
+    "aria-live",
+    type === "error" ? "assertive" : "polite",
+  );
 
   if (typeof onExpire === "function") {
     notificationExpiryCallbacks.set(notification, onExpire);
